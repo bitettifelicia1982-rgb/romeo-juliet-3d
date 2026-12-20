@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Romeo and Juliet: Live the Story — Interactive English B1</title>
+<meta name="description" content="Walk through Verona, live the main scenes of Romeo and Juliet, move objects, read letters and answer quizzes. English B1.">
+<link rel="stylesheet" href="app.css">
+<script type="importmap">
+{"imports":{"three":"./assets/lib/three.module.js"}}
+</script>
+</head>
+<body>
+<div id="scene" aria-label="3D Verona. Use W A S D or arrow keys to move the student guide, drag to orbit the camera, scroll to zoom. Click glowing scene signs, readable notices and movable objects."></div>
+
+<section id="start" aria-labelledby="startTitle">
+  <div class="start-card">
+    <p class="kicker">English B1 · Shakespeare · Interactive 3D story</p>
+    <h1 id="startTitle">Romeo and Juliet<br><span>Live the Story</span></h1>
+    <p class="sub">Walk through Verona with your student guide. Live six famous scenes:
+      the fight in the square, the Capulet ball, the balcony, the secret marriage,
+      the duel and exile, and the tomb. Move objects, read letters and collect six story words.</p>
+    <p class="hint"><strong>Move:</strong> W A S D / arrows or touch buttons · <strong>Camera:</strong> drag to orbit, scroll or pinch to zoom ·
+      <strong>Interact:</strong> click signs and notices, drag glowing objects to their rings, press <kbd>E</kbd> near a scene.</p>
+    <div class="start-actions">
+      <button class="btn" id="btnExplore">Explore freely</button>
+      <button class="btn secondary" id="btnGuided">Guided story</button>
+      <button class="btn secondary" id="btn2d">2D accessible path</button>
+    </div>
+  </div>
+</section>
+
+<div id="hud" aria-label="Progress">
+  <div class="pill" id="progressPill" aria-live="polite">Progress: 0 / 6 story words · Objects: 0 / 6</div>
+  <div id="hudButtons">
+    <button class="btn small ghost" id="btnHome">Home</button>
+    <button class="btn small ghost" id="btnHud2d">2D path</button>
+  </div>
+  <div id="badges" aria-label="Collected story words"></div>
+</div>
+
+<div id="prompt" role="status"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="controlsHelp" aria-label="Movement controls help">
+  <strong>Move:</strong> W A S D / arrows or touch &nbsp;·&nbsp; drag background = camera &nbsp;·&nbsp; drag glowing object = move it &nbsp;·&nbsp; click sign / notice = read &nbsp;·&nbsp; <kbd>E</kbd> opens a scene
+</div>
+
+<aside id="panel" aria-labelledby="panelTitle" aria-hidden="true">
+  <button id="closePanel" aria-label="Close scene panel">×</button>
+  <p class="act" id="panelAct"></p>
+  <h2 id="panelTitle"></h2>
+  <ul id="panelBullets"></ul>
+  <blockquote class="quote">
+    <p id="panelQuote"></p>
+    <footer id="panelQuoteMeaning"></footer>
+  </blockquote>
+  <div class="chips" id="panelChips" aria-label="Vocabulary"></div>
+  <div class="object-task" id="panelObject"></div>
+  <div class="read-row" id="panelRead"></div>
+  <div class="quiz" id="panelQuiz"></div>
+  <div class="finale" id="finaleBox">
+    <strong>Well done! You collected all six story words.</strong><br>
+    Discussion: Was the tragedy caused by fate, by the feud, or by bad timing?
+    What could Romeo and Juliet do differently today?
+  </div>
+</aside>
+
+<div id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden>
+  <div class="reader-card">
+    <button id="closeReader" aria-label="Close reading text">×</button>
+    <p class="act">Read in Verona</p>
+    <h2 id="readerTitle"></h2>
+    <div id="readerBody"></div>
+  </div>
+</div>
+
+<nav id="guidedBar" aria-label="Guided story controls">
+  <button class="btn small ghost" id="gPrev" aria-label="Previous scene">← Prev</button>
+  <span class="where" id="gWhere">Scene 1 / 6</span>
+  <button class="btn small ghost" id="gPause" aria-label="Pause or resume the guided story">Pause</button>
+  <button class="btn small ghost" id="gNext" aria-label="Next scene">Next →</button>
+  <button class="btn small" id="gExit" aria-label="Exit guided story">Exit story</button>
+</nav>
+
+<div id="touch" aria-label="Touch movement controls">
+  <div class="cluster">
+    <button data-move="left" aria-label="Orbit camera left">↺</button>
+    <button data-move="right" aria-label="Orbit camera right">↻</button>
+  </div>
+  <div class="cluster">
+    <button data-move="back" aria-label="Move guide back">↓</button>
+    <button data-move="forward" aria-label="Move guide forward">↑</button>
+  </div>
+</div>
+
+<section id="path2d" aria-labelledby="pathTitle">
+  <div class="path-head">
+    <div>
+      <h2 id="pathTitle">Romeo and Juliet — 2D accessible path</h2>
+      <p>The same six scenes without 3D: read the story, open the letters, complete each object activity
+         by clicking, and answer each quiz to collect the story word.
+         <span id="pathProgress" aria-live="polite"></span></p>
+    </div>
+    <button class="btn secondary" id="btnBackFrom2d">← Back</button>
+  </div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<div id="fallback" role="alert"></div>
+<p class="sr-only" aria-live="polite" id="liveRegion"></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>
