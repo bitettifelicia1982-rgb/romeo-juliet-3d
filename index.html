@@ -11,7 +11,7 @@
 </script>
 </head>
 <body>
-<div id="scene" aria-label="3D Verona. Use W A S D or arrow keys to move the student guide, drag to orbit the camera, scroll to zoom. Click glowing scene signs, readable notices and movable objects."></div>
+<div id="scene" aria-label="3D Verona. Drag the joystick at the bottom left to move the student guide in any direction, drag the background to orbit the camera, scroll or pinch to zoom. Click glowing scene signs, readable notices and movable objects."></div>
 
 <section id="start" aria-labelledby="startTitle">
   <div class="start-card">
@@ -20,7 +20,7 @@
     <p class="sub">Walk through Verona with your student guide. Live six famous scenes:
       the fight in the square, the Capulet ball, the balcony, the secret marriage,
       the duel and exile, and the tomb. Move objects, read letters and collect six story words.</p>
-    <p class="hint"><strong>Move:</strong> W A S D / arrows or touch buttons · <strong>Camera:</strong> drag to orbit, scroll or pinch to zoom ·
+    <p class="hint"><strong>Move:</strong> drag the joystick at the bottom left (touch or mouse) · <strong>Camera:</strong> drag the background to orbit, scroll or pinch to zoom ·
       <strong>Interact:</strong> click signs and notices, drag glowing objects to their rings, press <kbd>E</kbd> near a scene.</p>
     <div class="start-actions">
       <button class="btn" id="btnExplore">Explore freely</button>
@@ -42,7 +42,7 @@
 <div id="prompt" role="status"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="controlsHelp" aria-label="Movement controls help">
-  <strong>Move:</strong> W A S D / arrows or touch &nbsp;·&nbsp; drag background = camera &nbsp;·&nbsp; drag glowing object = move it &nbsp;·&nbsp; click sign / notice = read &nbsp;·&nbsp; <kbd>E</kbd> opens a scene
+  <strong>Move:</strong> drag the joystick (bottom left) &nbsp;·&nbsp; drag background = camera &nbsp;·&nbsp; drag glowing object = move it &nbsp;·&nbsp; click sign / notice = read &nbsp;·&nbsp; <kbd>E</kbd> opens a scene
 </div>
 
 <aside id="panel" aria-labelledby="panelTitle" aria-hidden="true">
@@ -82,15 +82,15 @@
   <button class="btn small" id="gExit" aria-label="Exit guided story">Exit story</button>
 </nav>
 
-<div id="touch" aria-label="Touch movement controls">
-  <div class="cluster">
-    <button data-move="left" aria-label="Orbit camera left">↺</button>
-    <button data-move="right" aria-label="Orbit camera right">↻</button>
+<div id="joystick" role="application" tabindex="0"
+     aria-label="Movement joystick. Drag in any direction to walk; release to stop. Keyboard alternative: W A S D."
+     aria-describedby="joystickHint">
+  <div id="joystickBase" aria-hidden="true">
+    <span class="joy-dot joy-dot-n"></span><span class="joy-dot joy-dot-e"></span>
+    <span class="joy-dot joy-dot-s"></span><span class="joy-dot joy-dot-w"></span>
+    <div id="joystickKnob"></div>
   </div>
-  <div class="cluster">
-    <button data-move="back" aria-label="Move guide back">↓</button>
-    <button data-move="forward" aria-label="Move guide forward">↑</button>
-  </div>
+  <span id="joystickHint">Move</span>
 </div>
 
 <section id="path2d" aria-labelledby="pathTitle">

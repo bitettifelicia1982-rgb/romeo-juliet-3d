@@ -340,7 +340,7 @@ function showStart(){
   $('#hud').style.display = 'none';
   $('#controlsHelp').style.display = 'none';
   $('#guidedBar').style.display = 'none';
-  $('#touch').classList.remove('on');
+  $('#joystick').classList.remove('on'); resetJoystick();
   $('#path2d').classList.remove('open');
   closePanel();
 }
@@ -350,7 +350,7 @@ function enter3D(mode){
   $('#path2d').classList.remove('open');
   $('#hud').style.display = 'flex';
   $('#controlsHelp').style.display = 'block';
-  $('#touch').classList.add('on');
+  $('#joystick').classList.add('on');
   $('#guidedBar').style.display = mode==='guided' ? 'flex' : 'none';
   init3D().catch(showFallback);
 }
@@ -360,7 +360,7 @@ function show2D(){
   $('#hud').style.display = 'none';
   $('#controlsHelp').style.display = 'none';
   $('#guidedBar').style.display = 'none';
-  $('#touch').classList.remove('on');
+  $('#joystick').classList.remove('on'); resetJoystick();
   closePanel();
   build2D();
   $('#path2d').classList.add('open');
@@ -411,7 +411,14 @@ buildBadges(); updateProgress();
 let renderer, scene, camera, clock, protagonist, playerParts = {};
 let camYaw = 0, camPitch = 0.30, camDist = 14;
 const player = { pos:new THREE.Vector3(0,0,16), angle:Math.PI, moving:false, walkTarget:null, walkScene:-1 };
-const keys = {}, touchMove = {forward:false, back:false, left:false, right:false};
+const keys = {};
+const joystick = {x:0, y:0, magnitude:0, active:false, pointerId:null}; // x: right+, y: down+ (screen space)
+function resetJoystick(){
+  joystick.x=0; joystick.y=0; joystick.magnitude=0; joystick.active=false; joystick.pointerId=null;
+  const joy=document.querySelector('#joystick'), knob=document.querySelector('#joystickKnob');
+  if (joy) joy.classList.remove('active');
+  if (knob) knob.style.transform='translate(-50%,-50%)';
+}
 const colliders = [];           // {minX,maxX,minZ,maxZ}
 const clickables = [];          // meshes with userData.action
 const draggables = {};          // objectId -> {group, target:Vector3, ring, sceneIndex, homeY}
@@ -1354,17 +1361,22 @@ function updatePlayer(dt,t){
   const fwd = new THREE.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw));
   const right = new THREE.Vector3(-fwd.z,0,fwd.x);
   const input = new THREE.Vector3();
-  if (keys['w']||keys['arrowup']||touchMove.forward) input.add(fwd);
-  if (keys['s']||keys['arrowdown']||touchMove.back) input.sub(fwd);
-  if (keys['d']||keys['arrowright']) input.add(right);
-  if (keys['a']||keys['arrowleft']) input.sub(right);
-  if (touchMove.left) camYaw += dt*1.7;
-  if (touchMove.right) camYaw -= dt*1.7;
+  let speedFactor = 1;
+  if (joystick.magnitude>0){
+    // analog joystick: screen up = away from camera, screen right = camera right
+    input.addScaledVector(fwd,-joystick.y).addScaledVector(right,joystick.x);
+    speedFactor = joystick.magnitude;
+  } else {
+    if (keys['w']) input.add(fwd);
+    if (keys['s']) input.sub(fwd);
+    if (keys['d']) input.add(right);
+    if (keys['a']) input.sub(right);
+  }
   player.moving = false;
   if (input.lengthSq()>0){
     input.normalize();
     player.walkTarget = null; player.walkScene = -1;
-    mx=input.x; mz=input.z; player.moving=true;
+    mx=input.x; mz=input.z; player.moving=true; player.speedFactor=speedFactor;
   } else if (player.walkTarget && !state.guidedPaused){
     const to = player.walkTarget.clone().sub(player.pos); to.y=0;
     const dist = to.length();
@@ -1373,11 +1385,11 @@ function updatePlayer(dt,t){
       player.walkTarget=null; player.walkScene=-1;
       if (arrived>=0) openScene(arrived);
     } else {
-      to.normalize(); mx=to.x; mz=to.z; player.moving=true;
+      to.normalize(); mx=to.x; mz=to.z; player.moving=true; player.speedFactor=1;
     }
   }
   if (player.moving){
-    const speed = 5.2;
+    const speed = 5.2*(player.speedFactor||1);
     player.pos.x += mx*speed*dt;
     player.pos.z += mz*speed*dt;
     collide(player.pos);
@@ -1415,6 +1427,53 @@ function applyCamera(dt){
   if (dt===0) camera.position.copy(desired);
   else camera.position.lerp(desired, Math.min(1,dt*5));
   camera.lookAt(target);
+}
+
+/* ---------- virtual analog joystick (bottom left) ---------- */
+function bindJoystick(){
+  const joy = $('#joystick'), base = $('#joystickBase'), knob = $('#joystickKnob');
+  if (!joy || joy.dataset.bound) return;
+  joy.dataset.bound = '1';
+  const DEAD = 0.12;
+  function setFromEvent(e){
+    const r = base.getBoundingClientRect();
+    const cx = r.left + r.width/2, cy = r.top + r.height/2;
+    const maxR = r.width/2 - 24; // knob centre travel; knob stays mostly inside the base
+    let dx = e.clientX - cx, dy = e.clientY - cy;
+    const dist = Math.hypot(dx,dy);
+    if (dist > maxR){ dx *= maxR/dist; dy *= maxR/dist; }
+    knob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+    const nx = dx/maxR, ny = dy/maxR;
+    const mag = Math.min(1, Math.hypot(nx,ny));
+    if (mag < DEAD){ joystick.x=0; joystick.y=0; joystick.magnitude=0; }
+    else {
+      const scaled = (mag-DEAD)/(1-DEAD);       // 0..1 past the dead zone
+      joystick.x = nx/mag*scaled;
+      joystick.y = ny/mag*scaled;
+      joystick.magnitude = scaled;
+    }
+  }
+  joy.addEventListener('pointerdown', e=>{
+    e.preventDefault(); e.stopPropagation();
+    joystick.active = true; joystick.pointerId = e.pointerId;
+    joy.classList.add('active');
+    try{ joy.setPointerCapture(e.pointerId); }catch(_){ /* synthetic pointer */ }
+    setFromEvent(e);
+  });
+  joy.addEventListener('pointermove', e=>{
+    if (!joystick.active || e.pointerId !== joystick.pointerId) return;
+    e.preventDefault(); e.stopPropagation();
+    setFromEvent(e);
+  });
+  const end = e=>{
+    if (e.pointerId !== joystick.pointerId) return;
+    e.preventDefault(); e.stopPropagation();
+    resetJoystick();
+  };
+  joy.addEventListener('pointerup', end);
+  joy.addEventListener('pointercancel', end);
+  joy.addEventListener('lostpointercapture', ()=>{ if (joystick.active) resetJoystick(); });
+  joy.addEventListener('contextmenu', e=>e.preventDefault());
 }
 
 /* ---------- pointer interaction: orbit, click, drag objects ---------- */
@@ -1519,15 +1578,7 @@ function bindControls(){
     if ((e.key==='e'||e.key==='E') && nearestScene>=0) openScene(nearestScene);
   });
   addEventListener('keyup',e=>{ keys[e.key.toLowerCase()]=false; });
-  document.querySelectorAll('#touch button').forEach(b=>{
-    const name=b.dataset.move;
-    const on=e=>{ e.preventDefault(); touchMove[name]=true; };
-    const off=()=>{ touchMove[name]=false; };
-    b.addEventListener('pointerdown',on);
-    b.addEventListener('pointerup',off);
-    b.addEventListener('pointerleave',off);
-    b.addEventListener('pointercancel',off);
-  });
+  bindJoystick();
   addEventListener('resize',onResize);
 }
 function onResize(){
@@ -1575,7 +1626,7 @@ function init3D(){
     inited = true;
     animate();
     window.__rj3d = {
-      state, player, draggables, SCENES,
+      state, player, draggables, SCENES, joystick,
       walkToScene(i){
         const s=SCENES[i];
         if (reducedMotion){

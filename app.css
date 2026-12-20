@@ -42,7 +42,7 @@ kbd{background:#efe2c8;border:1px solid #c9b183;border-bottom-width:2px;border-r
 #toast{position:fixed;left:50%;top:4.6rem;transform:translateX(-50%);z-index:26;display:none;max-width:min(92vw,640px);
   background:#fff8ec;border:2px solid var(--gold);border-radius:14px;box-shadow:var(--shadow);
   padding:.8rem 1.2rem;font-size:1.02rem;text-align:center}
-#controlsHelp{position:fixed;left:.7rem;bottom:.7rem;z-index:15;display:none;max-width:min(92vw,560px);
+#controlsHelp{position:fixed;left:9.6rem;bottom:.7rem;z-index:15;display:none;max-width:min(92vw,560px);
   background:rgba(43,29,22,.78);color:#f3e3c2;border-radius:12px;padding:.55rem .9rem;font-size:.88rem;line-height:1.45}
 
 /* panel */
@@ -90,12 +90,33 @@ kbd{background:#efe2c8;border:1px solid #c9b183;border-bottom-width:2px;border-r
   align-items:center;gap:.6rem;background:rgba(43,29,22,.88);border:1px solid var(--gold);
   border-radius:999px;padding:.5rem .8rem;color:#ffe9c4}
 #guidedBar .where{font-size:.98rem;min-width:7.5em;text-align:center}
-#touch{position:fixed;left:.7rem;right:.7rem;bottom:4.4rem;z-index:18;display:none;justify-content:space-between;pointer-events:none}
-#touch .cluster{display:flex;gap:.6rem;pointer-events:auto}
-#touch button{width:58px;height:58px;border-radius:50%;border:1.5px solid var(--gold);
-  background:rgba(255,248,236,.88);font-size:1.4rem;color:var(--wine);cursor:pointer}
-body.touch #touch.on{display:flex}
-body.touch #controlsHelp{display:none!important}
+/* virtual analog joystick (bottom left, touch + mouse) */
+#joystick{position:fixed;left:max(.9rem,env(safe-area-inset-left));
+  bottom:max(.9rem,env(safe-area-inset-bottom));z-index:18;display:none;
+  width:128px;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;cursor:grab}
+#joystick.on{display:block}
+#joystick:active{cursor:grabbing}
+#joystick:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:24px}
+#joystickBase{position:relative;width:124px;height:124px;margin:0 auto;border-radius:50%;
+  border:2px solid rgba(201,151,63,.95);
+  background:radial-gradient(circle at 50% 42%,rgba(255,248,236,.34),rgba(43,29,22,.55) 72%);
+  box-shadow:0 10px 28px rgba(0,0,0,.45),inset 0 0 0 6px rgba(255,248,236,.10),inset 0 0 26px rgba(0,0,0,.35);
+  touch-action:none}
+#joystickKnob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none;
+  border:2px solid #8a6420;
+  background:radial-gradient(circle at 36% 30%,#fff3da,#e7c47c 55%,#b98a3e);
+  box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 -6px 12px rgba(110,20,35,.28)}
+#joystick.active #joystickKnob{background:radial-gradient(circle at 36% 30%,#ffffff,#f0d08c 55%,#c9973f)}
+.joy-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:rgba(255,233,196,.75);pointer-events:none}
+.joy-dot-n{left:50%;top:9px;transform:translateX(-50%)}
+.joy-dot-s{left:50%;bottom:9px;transform:translateX(-50%)}
+.joy-dot-e{right:9px;top:50%;transform:translateY(-50%)}
+.joy-dot-w{left:9px;top:50%;transform:translateY(-50%)}
+#joystickHint{display:inline-block;margin-top:.35rem;padding:.16rem .75rem;border-radius:999px;
+  background:rgba(43,29,22,.82);border:1px solid rgba(201,151,63,.8);color:#ffe9c4;
+  font-size:.86rem;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
 
 /* 2d path */
 #path2d{position:fixed;inset:0;z-index:35;display:none;overflow-y:auto;
@@ -123,6 +144,16 @@ body.touch #controlsHelp{display:none!important}
   #panel.open{transform:none}
   #badges{display:none}
   #guidedBar{bottom:8.2rem;max-width:96vw;flex-wrap:wrap;justify-content:center}
+  #controlsHelp{display:none!important}
+  #prompt{bottom:10.6rem;max-width:92vw;text-align:center}
+  #joystick{width:118px}
+  #joystickBase{width:112px;height:112px}
+  #joystickKnob{width:52px;height:52px}
+  #controlsHelp{display:none!important}
+  #prompt{bottom:10.6rem;max-width:92vw;text-align:center}
+  #joystick{width:118px}
+  #joystickBase{width:112px;height:112px}
+  #joystickKnob{width:52px;height:52px}
   .pill{font-size:.85rem}
 }
 @media (prefers-reduced-motion:reduce){

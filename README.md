@@ -37,8 +37,10 @@ Link diretti: `?mode=guided`, `?mode=2d`, `?mode=free&scene=3` (scene da 1 a 6).
 
 ## Controlli
 
-- **Muoversi:** W A S D / frecce, oppure pulsanti touch ↑ ↓
-- **Camera:** trascina lo sfondo per orbitare (↺ ↻ su touch), rotella o pinch per zoom
+- **Muoversi:** joystick virtuale in basso a sinistra (trascina con dito o mouse in qualsiasi
+  direzione; più sposti il pomello, più la guida cammina veloce; rilascia per fermarti).
+  In alternativa su desktop restano i tasti W A S D.
+- **Camera:** trascina lo sfondo (a destra) per orbitare, rotella o pinch per zoom
 - **Scene:** clicca i cartelli luminosi numerati, oppure avvicinati e premi **E**
 - **Leggere:** clicca i cartelli in legno (avviso del Principe, invito al ballo, parole di
   Giulietta, note del Frate, decreto di esilio, iscrizione della tomba) o il pulsante “Read” nel pannello
