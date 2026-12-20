@@ -304,7 +304,7 @@ function checkRoomComplete(i){
   state.completed.add(SCENES[i].id);
   if (i+1 < SCENES.length && state.unlocked < i+2){
     state.unlocked = i+2;
-    toast(`🔓 Room ${i+1} complete! The door to Room ${i+2}: ${SCENES[i+1].title} is now open.`);
+    toast(`Room ${i+2} is open.`);
     if (window.__rj3d && window.__rj3d.openDoor) window.__rj3d.openDoor(i);
   } else if (wasNew && i+1===SCENES.length){
     toast('🏆 You finished all 11 rooms. Verona is at peace — well done, explorer!');
@@ -328,12 +328,12 @@ function toast(msg){
   const t = $('#toast'); t.textContent = msg; t.style.display = 'block';
   announce(msg);
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>{ t.style.display='none'; }, 5200);
+  toastTimer = setTimeout(()=>{ t.style.display='none'; }, 3400);
 }
 function updateProgress(){
   const roomNow = state.currentScene>=0 ? state.currentScene+1 : Math.min(state.unlocked, SCENES.length);
   $('#progressPill').textContent =
-    `Room ${roomNow} of ${SCENES.length} · Words: ${state.words.size}/${SCENES.length} · Objects: ${state.objects.size}/${SCENES.length}`;
+    `Room ${roomNow} / ${SCENES.length}`;
   const inv = $('#inventory');
   if (inv){
     const items = SCENES.filter(sc=>state.objects.has(sc.object.id)).map(sc=>sc.object.name);
@@ -428,7 +428,7 @@ function refreshPanelNav(){
     <button class="btn small ghost" id="btnPrevRoom" ${i===0?'disabled':''}>← Room ${i}</button>
     <button class="btn small secondary" id="btnHint">💡 Hint</button>
     ${i+1<SCENES.length
-      ? `<button class="btn small" id="btnNextRoom">${nextLocked?'🔒':'🚪'} Room ${i+2}: ${SCENES[i+1].title}</button>`
+      ? `<button class="btn small" id="btnNextRoom">${nextLocked?'🔒':'🚪'} Room ${i+2} →</button>`
       : `<span class="room-done">${done?'🏆 Final room complete':'Final room'}</span>`}
     <p class="door-status">${done
       ? (i+1<SCENES.length ? `✓ Room complete — the door to Room ${i+2} is open.` : '✓ Story complete. Discuss: fate, feud, or bad timing?')
@@ -474,6 +474,7 @@ function closePanel(){
   panel.classList.remove('open'); panel.setAttribute('aria-hidden','true');
 }
 $('#closePanel').addEventListener('click', closePanel);
+$('#prompt').addEventListener('click', ()=>{ if (nearestScene>=0) openScene(nearestScene); });
 
 let lastFocus = null;
 function openReader(key){
@@ -580,9 +581,9 @@ function enter3D(mode){
   $('#start').style.display = 'none';
   $('#path2d').classList.remove('open');
   $('#hud').style.display = 'flex';
-  $('#controlsHelp').style.display = 'block';
+  $('#controlsHelp').style.display = 'none';
   $('#joystick').classList.add('on');
-  $('#roomMap').style.display='flex'; $('#inventory').style.display='block'; buildRoomMap();
+  $('#roomMap').style.display='flex'; $('#inventory').style.display='none'; buildRoomMap();
   $('#guidedBar').style.display = mode==='guided' ? 'flex' : 'none';
   init3D().catch(showFallback);
 }
@@ -612,7 +613,7 @@ function guidedGo(index){
   state.guidedIndex = index;
   state.guidedPaused = false;
   $('#gPause').textContent = 'Pause';
-  $('#gWhere').textContent = `Room ${state.guidedIndex+1} / ${SCENES.length} · ${SCENES[state.guidedIndex].title}`;
+  $('#gWhere').textContent = `Room ${state.guidedIndex+1} / ${SCENES.length}`;
   if (window.__rj3d) window.__rj3d.walkToScene(state.guidedIndex);
   else pendingGuided = state.guidedIndex;
 }
@@ -644,7 +645,7 @@ buildBadges(); updateProgress(); buildRoomMap();
    3D Verona — detailed Renaissance city, procedural PBR textures
    ============================================================ */
 let renderer, scene, camera, clock, protagonist, playerParts = {};
-let camYaw = 0, camPitch = 0.30, camDist = 14;
+let camYaw = 0, camPitch = 0.27, camDist = 8.2;
 const player = { pos:new THREE.Vector3(0,0,16), angle:Math.PI, moving:false, walkTarget:null, walkScene:-1 };
 const keys = {};
 const joystick = {x:0, y:0, magnitude:0, active:false, pointerId:null}; // x: right+, y: down+ (screen space)
@@ -658,6 +659,34 @@ const colliders = [];           // {minX,maxX,minZ,maxZ}
 const clickables = [];          // meshes with userData.action
 const draggables = {};          // objectId -> {group, target:Vector3, ring, sceneIndex, homeY}
 const animated = [];            // {obj, fn(t)}
+const proximityLabels = [];     // {sprite, object, radius} - shown only near the guide
+const sceneMarkers = [];        // {ring, sign, index}
+function registerProximityLabel(sprite, object, radius=6.5){
+  sprite.visible=false;
+  proximityLabels.push({sprite,object,radius});
+  return sprite;
+}
+function updateProximityLabels(){
+  const tmp=new THREE.Vector3();
+  for (const item of proximityLabels){
+    item.object.getWorldPosition(tmp);
+    item.sprite.visible = Math.hypot(player.pos.x-tmp.x,player.pos.z-tmp.z) < item.radius;
+  }
+  for (const marker of sceneMarkers){
+    const sc=SCENES[marker.index];
+    const d=Math.hypot(player.pos.x-sc.pos[0],player.pos.z-sc.pos[1]);
+    const objective = marker.index===Math.min(state.unlocked,SCENES.length)-1 && !state.completed.has(sc.id);
+    marker.sign.visible = d<5.5;
+    marker.ring.visible = objective || d<7;
+    marker.ring.material.emissiveIntensity = objective ? .75 : .35;
+  }
+  for (const d of Object.values(draggables)){
+    const nearObject=Math.hypot(player.pos.x-d.group.position.x,player.pos.z-d.group.position.z);
+    const nearTarget=Math.hypot(player.pos.x-d.target.x,player.pos.z-d.target.z);
+    if (d.label) d.label.visible = nearObject<4.2 || d.dragging;
+    d.ring.visible = !d.done && isUnlocked(d.sceneIndex) && (nearObject<8 || nearTarget<8 || d.dragging);
+  }
+}
 let nearestScene = -1, inited = false, initPromise = null;
 const BOUNDS = {minX:-31, maxX:31, minZ:-19.5, maxZ:19.5};
 
@@ -780,7 +809,9 @@ function sph(r,material,x=0,y=0,z=0){
   return m;
 }
 function addCollider(cx,cz,hw,hd){
-  colliders.push({minX:cx-hw,maxX:cx+hw,minZ:cz-hd,maxZ:cz+hd});
+  // Slightly smaller than the visual footprint: fewer invisible-feeling blocks.
+  const sw=Math.max(.16,hw-.24), sd=Math.max(.16,hd-.24);
+  colliders.push({minX:cx-sw,maxX:cx+sw,minZ:cz-sd,maxZ:cz+sd});
 }
 function textSprite(text, {size=44, fg='#fff3da', bg='rgba(43,29,22,.82)', scale=1}={}){
   const c = document.createElement('canvas'); c.width=512; c.height=128;
@@ -882,8 +913,9 @@ function makePerson({skin=0xe8b48f, hair=0x3a2415, top=0x6e1423, skirt=null, hos
   }
   g.add(head); parts.head = head;
   if (label){
-    const s = textSprite(label,{scale:labelScale,size:46});
-    s.position.y = 2.95; g.add(s);
+    const s = textSprite(label,{scale:Math.min(labelScale,.38),size:46});
+    s.position.y = 2.78; g.add(s);
+    registerProximityLabel(s,g,4.2);
   }
   g.userData.parts = parts;
   return g;
@@ -1317,8 +1349,8 @@ function buildWorld(){
   const post = new THREE.Group();
   post.add(cyl(.09,.11,2.5,mat({map:TEX.wood,roughness:.9}),0,1.25,0,10));
   post.add(box(1.5,.34,.1,mat({map:TEX.wood,roughness:.9}),0,2.15,0));
-  const postSign = textSprite('To Mantua →',{scale:.8,size:44});
-  postSign.position.y=2.15; post.add(postSign);
+  const postSign = textSprite('To Mantua',{scale:.55,size:44});
+  postSign.position.y=2.15; post.add(postSign); registerProximityLabel(postSign,post,5.5);
   post.position.set(23.2,0,-8.6); scene.add(post); addCollider(23.2,-8.6,.35,.35);
 
   /* --- 5. Duel street + exile gate --- */
@@ -1364,8 +1396,8 @@ function buildWorld(){
   doorL.position.set(0,0,-1.88); doorR.position.set(0,0,1.88);
   gate.add(doorL,doorR);
   gate.userData.doors = [doorL,doorR];
-  const gateSign = textSprite('Verona Gate',{scale:.85});
-  gateSign.position.set(0,7.9,0); gate.add(gateSign);
+  const gateSign = textSprite('Verona Gate',{scale:.58});
+  gateSign.position.set(0,7.9,0); gate.add(gateSign); registerProximityLabel(gateSign,gate,6);
   gate.position.set(28.6,0,3); scene.add(gate);
   addCollider(28.6,.5,.8,.8); addCollider(28.6,5.5,.8,.8);
   window.__gate = gate;
@@ -1447,7 +1479,7 @@ function buildNewRooms(){
   hall.add(box(.18,3.1,1.9,stoneM2,-.9,1.55,0));
   hall.add(box(.22,2.85,1.55,mat({map:TEX.wood,roughness:.88}),-.86,1.43,0));
   hall.add(sph(.08,mat({color:0xc9973f,metalness:.8,roughness:.3}),-.72,1.45,.55));
-  const hallSign=textSprite('Capulet House',{scale:.9}); hallSign.position.set(-.4,4.15,0); hall.add(hallSign);
+  const hallSign=textSprite('Capulet House',{scale:.6}); hallSign.position.set(-.4,4.15,0); hall.add(hallSign); registerProximityLabel(hallSign,hall,6);
   // servant's table with guest list, candles, goblets
   const sTable=new THREE.Group();
   sTable.add(box(2.6,.14,1.25,mat({map:TEX.wood,roughness:.9}),0,.95,0));
@@ -1620,8 +1652,8 @@ function buildDoors(){
     g.add(lamp);
     const glow=new THREE.PointLight(open?0x7dd87d:0xff7a5c,open?9:5,8,1.8);
     glow.position.set(0,3.4,.8); g.add(glow);
-    const sign=textSprite(`${open?'🚪':'🔒'} Room ${i+2}: ${SCENES[i+1].title}`,{scale:1.02,size:36});
-    sign.position.set(0,5.25,0); g.add(sign);
+    const sign=textSprite(`Room ${i+2}`,{scale:.48,size:40});
+    sign.position.set(0,5.0,0); g.add(sign); registerProximityLabel(sign,g,4.2);
     const hit=box(2.5,4.3,.9,new THREE.MeshBasicMaterial({visible:false}),0,2.1,0);
     hit.castShadow=false; hit.receiveShadow=false;
     hit.userData.action={type:'door',index:i};
@@ -1639,12 +1671,13 @@ function openDoor(i){
   d.open=true;
   d.lamp.material.color.set(0x7dd87d); d.lamp.material.emissive.set(0x2e8c2e);
   d.glow.color.set(0x7dd87d); d.glow.intensity=10;
-  const sign=textSprite(`🚪 Room ${i+2}: ${SCENES[i+1].title}`,{scale:1.02,size:36});
-  sign.position.copy(d.sign.position); d.group.remove(d.sign); d.group.add(sign); d.sign=sign;
+  const sign=textSprite(`Room ${i+2}`,{scale:.48,size:40});
+  sign.position.copy(d.sign.position); d.group.remove(d.sign); d.group.add(sign); d.sign=sign; registerProximityLabel(sign,d.group,4.2);
   animateValue(0,1,1500,v=>{ d.left.rotation.y=-v*1.9; d.right.rotation.y=v*1.9; });
 }
 
 function addReadable(key, board, x,y,z,ry){
+  board.scale.setScalar(.8);
   board.position.set(x,y,z); board.rotation.y = ry;
   board.traverse(o=>{ if (o.isMesh){ o.userData.action={type:'read',key}; clickables.push(o); }});
   scene.add(board);
@@ -1656,10 +1689,9 @@ function buildSceneMarkers(){
     const ring = new THREE.Mesh(new THREE.TorusGeometry(1.55,.07,10,40),
       mat({color:s.color,emissive:s.color,emissiveIntensity:.55,roughness:.4}));
     ring.rotation.x = Math.PI/2; ring.position.set(x,.06,z); scene.add(ring);
-    const sign = textSprite(`${i+1}. ${s.title}`,{scale:1.05,size:40});
-    sign.position.set(x,3.6,z); scene.add(sign);
-    const post = cyl(.05,.05,3.1,mat({map:TEX.wood,roughness:.9}),x,1.55,z,8);
-    scene.add(post);
+    const sign = textSprite(`${i+1} - ${s.title}`,{scale:.52,size:38});
+    sign.position.set(x,3.15,z); sign.visible=false; scene.add(sign);
+    sceneMarkers.push({ring,sign,index:i});
     const hit = cyl(1.55,1.55,3.4,new THREE.MeshBasicMaterial({visible:false}),x,1.7,z,12);
     hit.castShadow=false; hit.receiveShadow=false;
     hit.userData.action = {type:'scene', index:i};
@@ -1681,14 +1713,14 @@ function glowRing(x,z,color=0xffd98f){
   return ring;
 }
 function registerDraggable(id, group, target, sceneIndex, homeY){
-  const proxy = cyl(.85,.85,1.9,new THREE.MeshBasicMaterial({visible:false}),0,.85,0,10);
+  const proxy = cyl(1.2,1.2,2.5,new THREE.MeshBasicMaterial({visible:false}),0,1,0,10);
   proxy.castShadow=false; proxy.receiveShadow=false;
   group.add(proxy);
   group.traverse(o=>{ if (o.isMesh){ o.userData.dragId=id; clickables.push(o); }});
   const ring = glowRing(target.x,target.z);
-  const label = textSprite(SCENES[sceneIndex].object.name,{scale:.62,size:42});
-  label.position.y = 1.05; group.add(label);
-  draggables[id] = {group,target,ring,sceneIndex,homeY,done:false};
+  const label = textSprite(SCENES[sceneIndex].object.name,{scale:.38,size:42});
+  label.position.y = 1.35; label.visible=false; group.add(label);
+  draggables[id] = {group,target,ring,label,sceneIndex,homeY,done:false,dragging:false};
   scene.add(group);
 }
 function buildObjects(){
@@ -1823,12 +1855,16 @@ function animateValue(from,to,ms,fn){
 
 /* ---------- protagonist ---------- */
 function buildProtagonist(){
-  protagonist = makePerson({dress:true,top:0x2e5e8c,skirt:0x1f4d4a,hair:0x4a2a16,label:'You · student guide',labelScale:.62});
+  protagonist = makePerson({dress:true,top:0x2e5e8c,skirt:0x1f4d4a,hair:0x4a2a16,label:null});
   // satchel + book
   const satchel = box(.42,.5,.18,mat({color:0x8a5a34,roughness:.85}),.48,1.15,.1);
   protagonist.add(satchel);
   const book = box(.34,.46,.09,mat({color:0x6e1423,roughness:.8}),-.42,1.02,.28);
   book.rotation.z=.25; protagonist.add(book);
+  if (player.moving && joystick.magnitude>.55 && joystick.y<-.25 && state.mode!=='guided'){
+    // Keep the guide low in the frame: camera settles gently behind her.
+    camYaw = angleLerp(camYaw, player.angle+Math.PI, Math.min(1,dt*.8));
+  }
   protagonist.position.copy(player.pos);
   protagonist.rotation.y = player.angle;
   scene.add(protagonist);
@@ -1838,7 +1874,7 @@ function collide(pos){
   pos.x = Math.max(BOUNDS.minX, Math.min(BOUNDS.maxX, pos.x));
   pos.z = Math.max(BOUNDS.minZ, Math.min(BOUNDS.maxZ, pos.z));
   for (const c of colliders){
-    const r=.45;
+    const r=.3;
     if (pos.x>c.minX-r && pos.x<c.maxX+r && pos.z>c.minZ-r && pos.z<c.maxZ+r){
       const dxl=pos.x-(c.minX-r), dxr=(c.maxX+r)-pos.x;
       const dzl=pos.z-(c.minZ-r), dzr=(c.maxZ+r)-pos.z;
@@ -1886,12 +1922,11 @@ function updatePlayer(dt,t){
     }
   }
   if (player.moving){
-    const speed = 5.2*(player.speedFactor||1);
-    player.pos.x += mx*speed*dt;
-    player.pos.z += mz*speed*dt;
-    collide(player.pos);
+    const speed = 6.3*(player.speedFactor||1);
+    player.pos.x += mx*speed*dt; collide(player.pos);   // axis-separated = smooth sliding
+    player.pos.z += mz*speed*dt; collide(player.pos);
     const targetAngle = Math.atan2(mx,mz);
-    player.angle = angleLerp(player.angle,targetAngle,Math.min(1,dt*9));
+    player.angle = angleLerp(player.angle,targetAngle,Math.min(1,dt*14));
   }
   protagonist.position.copy(player.pos);
   protagonist.rotation.y = player.angle;
@@ -1903,7 +1938,7 @@ function updatePlayer(dt,t){
     if (playerParts.head) playerParts.head.rotation.y = player.moving?0:Math.sin(t*.6)*.18;
   }
   // nearest scene prompt
-  nearestScene = -1; let best=4.6;
+  nearestScene = -1; let best=6.4;
   SCENES.forEach((s,i)=>{
     const d = Math.hypot(player.pos.x-s.pos[0], player.pos.z-s.pos[1]);
     if (d<best){ best=d; nearestScene=i; }
@@ -1912,20 +1947,27 @@ function updatePlayer(dt,t){
   if (nearestScene>=0 && state.mode!=='start'){
     prompt.style.display='block';
     prompt.textContent = isUnlocked(nearestScene)
-      ? `Press E or tap the sign: Room ${nearestScene+1} of ${SCENES.length} — ${SCENES[nearestScene].title}`
-      : `🔒 Room ${nearestScene+1} is locked — finish Room ${nearestScene} first`;
+      ? `Room ${nearestScene+1} - ${SCENES[nearestScene].title} - tap or press E`
+      : `Room ${nearestScene+1} locked - finish Room ${nearestScene} first`;
   } else prompt.style.display='none';
 }
 function applyCamera(dt){
-  const target = player.pos.clone().add(new THREE.Vector3(0,1.7,0));
+  const fwd = new THREE.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw));
+  const right = new THREE.Vector3(-fwd.z,0,fwd.x);
+  const anchor = player.pos.clone().add(new THREE.Vector3(0,1.45,0));
   const desired = new THREE.Vector3(
-    target.x + Math.sin(camYaw)*Math.cos(camPitch)*camDist,
-    target.y + Math.sin(camPitch)*camDist,
-    target.z + Math.cos(camYaw)*Math.cos(camPitch)*camDist);
-  desired.y = Math.max(1.6, desired.y);
+    anchor.x + Math.sin(camYaw)*Math.cos(camPitch)*camDist,
+    anchor.y + Math.sin(camPitch)*camDist,
+    anchor.z + Math.cos(camYaw)*Math.cos(camPitch)*camDist);
+  desired.y = Math.max(1.35, desired.y);
   if (dt===0) camera.position.copy(desired);
-  else camera.position.lerp(desired, Math.min(1,dt*5));
-  camera.lookAt(target);
+  else camera.position.lerp(desired, Math.min(1,dt*11)); // follows closely, never lags behind
+  // Look slightly ahead/above and to the right of the guide, so she sits
+  // large in the lower centre-left of the screen, near the joystick.
+  const side = camera.aspect<1 ? .22 : .62;
+  const look = anchor.clone().addScaledVector(fwd,1.15).addScaledVector(right,side);
+  look.y += .62;
+  camera.lookAt(look);
 }
 
 /* ---------- virtual analog joystick (bottom left) ---------- */
@@ -1933,11 +1975,11 @@ function bindJoystick(){
   const joy = $('#joystick'), base = $('#joystickBase'), knob = $('#joystickKnob');
   if (!joy || joy.dataset.bound) return;
   joy.dataset.bound = '1';
-  const DEAD = 0.12;
+  const DEAD = 0.045;
   function setFromEvent(e){
     const r = base.getBoundingClientRect();
     const cx = r.left + r.width/2, cy = r.top + r.height/2;
-    const maxR = r.width/2 - 24; // knob centre travel; knob stays mostly inside the base
+    const maxR = r.width/2 - 30; // knob centre travel; knob stays mostly inside the base
     let dx = e.clientX - cx, dy = e.clientY - cy;
     const dist = Math.hypot(dx,dy);
     if (dist > maxR){ dx *= maxR/dist; dy *= maxR/dist; }
@@ -1946,7 +1988,7 @@ function bindJoystick(){
     const mag = Math.min(1, Math.hypot(nx,ny));
     if (mag < DEAD){ joystick.x=0; joystick.y=0; joystick.magnitude=0; }
     else {
-      const scaled = (mag-DEAD)/(1-DEAD);       // 0..1 past the dead zone
+      const scaled = .38+.62*((mag-DEAD)/(1-DEAD)); // immediate response, still proportional
       joystick.x = nx/mag*scaled;
       joystick.y = ny/mag*scaled;
       joystick.magnitude = scaled;
@@ -2014,8 +2056,7 @@ function bindControls(){
       const d = draggables[hit.object.userData.dragId];
       if (d && !isUnlocked(d.sceneIndex)){ toast(lockedMessage(d.sceneIndex)); }
       else if (d && !d.done){
-        dragObj = d;
-        toast(`Drag the ${SCENES[d.sceneIndex].object.name} to the glowing ring.`);
+        dragObj = d; d.dragging = true;
       }
     }
   });
@@ -2028,7 +2069,7 @@ function bindControls(){
     if (pointers.size===2){
       const [a,b]=[...pointers.values()];
       const d=Math.hypot(a.x-b.x,a.y-b.y);
-      if (pinchDist>0) camDist=Math.max(6,Math.min(24,camDist*pinchDist/d));
+      if (pinchDist>0) camDist=Math.max(4.6,Math.min(13,camDist*pinchDist/d));
       pinchDist=d; return;
     }
     if (dragObj){
@@ -2041,20 +2082,20 @@ function bindControls(){
       return;
     }
     if (e.buttons>0 && moved){
-      camYaw -= dx*.0055;
-      camPitch = Math.max(.12,Math.min(1.15,camPitch+dy*.004));
+      camYaw -= dx*.0042;
+      camPitch = Math.max(.08,Math.min(.85,camPitch+dy*.0035));
     }
   });
   function endPointer(e){
     pointers.delete(e.pointerId);
     if (dragObj){
-      const d=dragObj; dragObj=null;
+      const d=dragObj; dragObj=null; d.dragging=false;
       const dist=Math.hypot(d.group.position.x-d.target.x,d.group.position.z-d.target.z);
-      if (dist<1.9){
+      if (dist<2.7){
         d.group.position.set(d.target.x,d.homeY,d.target.z);
         completeObject(SCENES[d.sceneIndex]);
       } else {
-        toast(`Not there yet — drag the ${SCENES[d.sceneIndex].object.name} into the glowing ring.`);
+        toast('Nearly - put it in the glowing ring.');
       }
       return;
     }
@@ -2075,7 +2116,7 @@ function bindControls(){
   el.addEventListener('pointercancel',endPointer);
   el.addEventListener('wheel',e=>{
     e.preventDefault();
-    camDist=Math.max(6,Math.min(24,camDist*(e.deltaY>0?1.09:.92)));
+    camDist=Math.max(4.6,Math.min(13,camDist*(e.deltaY>0?1.09:.92)));
   },{passive:false});
   addEventListener('keydown',e=>{
     keys[e.key.toLowerCase()]=true;
@@ -2095,6 +2136,7 @@ function animate(){
   requestAnimationFrame(animate);
   const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
   updatePlayer(dt,t);
+  updateProximityLabels();
   applyCamera(dt);
   for (const a of animated) a.fn(t);
   const now=performance.now();
@@ -2110,7 +2152,7 @@ function init3D(){
   initPromise = (async()=>{
     makeTextures();
     renderer = new THREE.WebGLRenderer({antialias:true});
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.15));
     renderer.setSize(innerWidth,innerHeight);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -2119,7 +2161,7 @@ function init3D(){
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     $('#scene').appendChild(renderer.domElement);
     scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,320);
+    camera = new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,320);
     clock = new THREE.Clock();
     buildWorld();
     buildProtagonist();
@@ -2130,7 +2172,9 @@ function init3D(){
     inited = true;
     animate();
     window.__rj3d = {
-      state, player, draggables, SCENES, joystick,
+      state, player, draggables, SCENES, joystick, proximityLabels, sceneMarkers,
+      cameraState(){ return {yaw:camYaw,pitch:camPitch,dist:camDist,pos:camera.position.toArray()}; },
+      projectPlayer(){ const v=player.pos.clone(); v.y+=1.1; v.project(camera); return {x:(v.x*.5+.5)*innerWidth,y:(-v.y*.5+.5)*innerHeight}; },
       walkToScene(i){
         if (!isUnlocked(i)){ toast(lockedMessage(i)); return; }
         const s=SCENES[i];
@@ -2148,7 +2192,7 @@ function init3D(){
         const sc=SCENES[i];
         player.walkTarget=null; player.walkScene=-1;
         player.pos.set(sc.view[0],0,sc.view[1]); collide(player.pos);
-        camYaw=Math.atan2(player.pos.x-sc.pos[0],player.pos.z-sc.pos[1]); camDist=sc.cam||11; camPitch=.34;
+        camYaw=Math.atan2(player.pos.x-sc.pos[0],player.pos.z-sc.pos[1]); camDist=Math.min(sc.cam||8.2,8.4); camPitch=.27;
         applyCamera(0); openScene(i); buildRoomMap();
       },
       teleport(x,z,yaw){ player.pos.set(x,0,z); if(yaw!==undefined)camYaw=yaw; applyCamera(0); },

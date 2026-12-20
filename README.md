@@ -47,9 +47,12 @@ Link diretti: `?mode=guided`, `?mode=2d`, `?mode=free&room=4`
 
 ## Controlli
 
-- **Muoversi:** joystick virtuale in basso a sinistra (dito o mouse, direzione libera,
-  velocità proporzionale; rilascia per fermarti). Su desktop alternativa W A S D.
-  Niente frecce touch.
+- **Muoversi:** joystick virtuale grande in basso a sinistra (dito o mouse, direzione
+  libera, risposta immediata e velocità proporzionale; rilascia per fermarti). La camera
+  resta vicina e bassa dietro la guida, che si vede grande in basso al centro-sinistra,
+  vicino al joystick. Su desktop alternativa W A S D. Niente frecce touch.
+- **Poche etichette:** nomi di personaggi, oggetti, porte e stanze compaiono solo quando
+  la guida è vicina; in alto restano solo “Room X / 11” e la mappa compatta delle stanze.
 - **Camera:** trascina lo sfondo per orbitare, rotella o pinch per zoom.
 - **Stanze:** avvicinati al cartello e premi **E**, clicca il cartello, la porta o la mappa.
 - **Leggere:** clicca i cartelli in legno o il pulsante “Read” nel pannello.

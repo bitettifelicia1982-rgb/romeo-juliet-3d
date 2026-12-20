@@ -188,3 +188,31 @@ button:disabled{opacity:.45;cursor:not-allowed}
   #inventory{display:none!important}
   #prompt{bottom:11.4rem}
 }
+
+/* --- UX simplification: fewer labels, guide close to the joystick --- */
+#badges,#inventory,#controlsHelp{display:none!important}
+.pill{padding:.38rem .8rem;font-size:.9rem}
+#hudButtons .btn.small{padding:.34rem .75rem;font-size:.86rem}
+#roomMap{top:.65rem;left:50%;transform:translateX(-50%);gap:.12rem;padding:.22rem .4rem;max-width:min(62vw,520px);background:rgba(43,29,22,.62)}
+.room-dot{width:26px;height:26px;font-size:.8rem;border-width:1.5px}
+.room-link{flex-basis:5px}
+#prompt{bottom:1.15rem;left:auto;right:1rem;transform:none;padding:.5rem 1rem;font-size:.95rem;cursor:pointer;max-width:min(52vw,430px);text-align:center}
+#toast{top:3.6rem;font-size:.98rem;padding:.65rem 1rem}
+#panel{width:min(392px,94vw);padding:1.15rem 1.25rem 1.6rem}
+#guidedBar{bottom:4.4rem;left:auto;right:1rem;transform:none;padding:.42rem .65rem;gap:.45rem}
+#guidedBar .where{min-width:5.2em}
+#joystick{left:max(1rem,env(safe-area-inset-left));bottom:max(1rem,env(safe-area-inset-bottom));width:160px}
+#joystickBase{width:156px;height:156px;border-width:3px;background:radial-gradient(circle at 50% 42%,rgba(255,248,236,.42),rgba(43,29,22,.62) 72%)}
+#joystickKnob{width:70px;height:70px}
+@media (max-width:640px){
+  #roomMap{top:3.15rem;max-width:98vw}
+  .room-dot{width:25px;height:25px}
+  #panel{height:60%}
+  #prompt{top:7.4rem;bottom:auto;right:.7rem;left:.7rem;max-width:none}
+  #guidedBar{bottom:15.4rem;right:.6rem;left:auto;max-width:96vw}
+  #joystick{width:152px}
+  #joystickBase{width:148px;height:148px}
+  #joystickKnob{width:66px;height:66px}
+}
+
+@media (max-width:640px){.room-link{display:none}.room-dot{width:23px;height:23px;font-size:.72rem}}
