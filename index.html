@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Romeo and Juliet: Live the Story — Interactive English B1</title>
-<meta name="description" content="Walk through Verona, live the main scenes of Romeo and Juliet, move objects, read letters and answer quizzes. English B1.">
+<meta name="description" content="Explore 11 chronological escape-room rooms in Verona, solve gentle object puzzles, read letters and answer quizzes. English B1, no timer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%B9%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="app.css">
 <script type="importmap">
 {"imports":{"three":"./assets/lib/three.module.js"}}
@@ -17,9 +18,10 @@
   <div class="start-card">
     <p class="kicker">English B1 · Shakespeare · Interactive 3D story</p>
     <h1 id="startTitle">Romeo and Juliet<br><span>Live the Story</span></h1>
-    <p class="sub">Walk through Verona with your student guide. Live six famous scenes:
-      the fight in the square, the Capulet ball, the balcony, the secret marriage,
-      the duel and exile, and the tomb. Move objects, read letters and collect six story words.</p>
+    <p class="sub">Walk through Verona with your student guide in an <strong>escape room for studying</strong>:
+      <strong>11 rooms in chronological order</strong>, from the feud in the square to the peace garden.
+      In each room, move the glowing object, read, answer the quiz — and the door to the next room opens.
+      No timer, no punishment: only exploring and learning. You can always go back to rooms you unlocked.</p>
     <p class="hint"><strong>Move:</strong> drag the joystick at the bottom left (touch or mouse) · <strong>Camera:</strong> drag the background to orbit, scroll or pinch to zoom ·
       <strong>Interact:</strong> click signs and notices, drag glowing objects to their rings, press <kbd>E</kbd> near a scene.</p>
     <div class="start-actions">
@@ -31,18 +33,20 @@
 </section>
 
 <div id="hud" aria-label="Progress">
-  <div class="pill" id="progressPill" aria-live="polite">Progress: 0 / 6 story words · Objects: 0 / 6</div>
+  <div class="pill" id="progressPill" aria-live="polite">Room 1 of 11 · Words: 0/11 · Objects: 0/11</div>
   <div id="hudButtons">
     <button class="btn small ghost" id="btnHome">Home</button>
     <button class="btn small ghost" id="btnHud2d">2D path</button>
   </div>
   <div id="badges" aria-label="Collected story words"></div>
 </div>
+<nav id="roomMap" aria-label="Room map: chronological rooms, locked and unlocked"></nav>
+<div id="inventory" aria-label="Inventory of collected objects">🎒 Inventory: empty</div>
 
 <div id="prompt" role="status"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="controlsHelp" aria-label="Movement controls help">
-  <strong>Move:</strong> drag the joystick (bottom left) &nbsp;·&nbsp; drag background = camera &nbsp;·&nbsp; drag glowing object = move it &nbsp;·&nbsp; click sign / notice = read &nbsp;·&nbsp; <kbd>E</kbd> opens a scene
+  <strong>Move:</strong> drag the joystick (bottom left) &nbsp;·&nbsp; drag background = camera &nbsp;·&nbsp; drag glowing object = move it &nbsp;·&nbsp; click door = next room &nbsp;·&nbsp; click sign / notice = read &nbsp;·&nbsp; <kbd>E</kbd> opens a scene
 </div>
 
 <aside id="panel" aria-labelledby="panelTitle" aria-hidden="true">
@@ -58,8 +62,9 @@
   <div class="object-task" id="panelObject"></div>
   <div class="read-row" id="panelRead"></div>
   <div class="quiz" id="panelQuiz"></div>
+  <nav id="panelNav" aria-label="Room navigation and hint"></nav>
   <div class="finale" id="finaleBox">
-    <strong>Well done! You collected all six story words.</strong><br>
+    <strong>Well done! You finished all 11 rooms and collected every story word.</strong><br>
     Discussion: Was the tragedy caused by fate, by the feud, or by bad timing?
     What could Romeo and Juliet do differently today?
   </div>
@@ -76,7 +81,7 @@
 
 <nav id="guidedBar" aria-label="Guided story controls">
   <button class="btn small ghost" id="gPrev" aria-label="Previous scene">← Prev</button>
-  <span class="where" id="gWhere">Scene 1 / 6</span>
+  <span class="where" id="gWhere">Room 1 / 11</span>
   <button class="btn small ghost" id="gPause" aria-label="Pause or resume the guided story">Pause</button>
   <button class="btn small ghost" id="gNext" aria-label="Next scene">Next →</button>
   <button class="btn small" id="gExit" aria-label="Exit guided story">Exit story</button>
@@ -97,8 +102,9 @@
   <div class="path-head">
     <div>
       <h2 id="pathTitle">Romeo and Juliet — 2D accessible path</h2>
-      <p>The same six scenes without 3D: read the story, open the letters, complete each object activity
-         by clicking, and answer each quiz to collect the story word.
+      <p>The same 11 chronological escape-room rooms without 3D: read the story, open the letters,
+         complete each object activity by clicking, and answer each quiz to unlock the next room.
+         No timer — go back to unlocked rooms whenever you like.
          <span id="pathProgress" aria-live="polite"></span></p>
     </div>
     <button class="btn secondary" id="btnBackFrom2d">← Back</button>

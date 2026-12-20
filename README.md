@@ -1,17 +1,24 @@
-# Romeo and Juliet: Live the Story — progetto 3D interattivo (inglese B1)
+# Romeo and Juliet: Live the Story — escape room 3D didattica (inglese B1)
 
-Mondo 3D esplorabile ambientato in una Verona rinascimentale stilizzata ma dettagliata:
-palazzi in pietra e mattoni con finestre ad arco e persiane, tetti di tegole, torre campanaria,
-fontana, piazza a ciottoli, ballo con colonne/candele/lampadario, giardino con balcone ed edera,
-cella di Frate Lorenzo con libri ed erbe, porta della città e tomba dei Capuleti con statue e candele.
-Texture procedurali (pietra, mattone, legno, marmo, tessuti), luci e ombre morbide, cielo al
-tramonto con luna e stelle. Personaggi in abiti rinascimentali riconoscibili: Romeo, Giulietta,
-Mercuzio, Tebaldo, Frate Lorenzo, Nutrice.
+Verona rinascimentale esplorabile in Three.js, ora organizzata come **escape room per studiare**:
+**11 stanze in ordine cronologico**, collegate da porte numerate con titolo. In ogni stanza lo
+studente esplora con il joystick, legge il testo B1 e la lettura collegata, sposta l'oggetto
+luminoso nell'anello dorato e risponde al mini-quiz: solo allora la **porta della stanza
+successiva si apre** (animazione + luce verde). Nessun timer e nessuna punizione; pulsante
+**Hint** in ogni stanza, mappa delle stanze in alto (✓ completata, 🔒 bloccata), inventario
+degli oggetti raccolti e possibilità di tornare sempre nelle stanze già sbloccate.
 
-**Nota sul realismo:** è il massimo realismo pratico per un progetto Three.js che gira nel browser
-della scuola senza installazioni: architettura e materiali sono curati e “fotografici” nelle
-texture, ma i personaggi restano figure 3D stilizzate (non attori fotorealistici) e la città è una
-Verona evocativa, non una scansione reale.
+Scenografie dettagliate: palazzi in pietra/mattoni con finestre ad arco e persiane, tetti di
+tegole, torre campanaria, fontana, piazza a ciottoli, ingresso di Casa Capuleti, ballo con
+colonne/candele/lampadario, giardino con balcone ed edera, cella e giardino delle erbe di
+Frate Lorenzo, camera di Giulietta con letto a baldacchino, strada del duello, porta della
+città, tomba dei Capuleti e giardino della pace con statue. Texture procedurali, luci e ombre
+morbide, cielo al tramonto con luna e stelle. Personaggi in abiti rinascimentali: Romeo,
+Giulietta, Mercuzio, Tebaldo, Paride, Frate Lorenzo, Nutrice, Principe e i due lord.
+
+**Nota sul realismo:** massimo realismo pratico per Three.js nel browser scolastico senza
+installazioni; personaggi stilizzati (non attori fotorealistici) e Verona evocativa, non una
+scansione reale. Le morti sono trattate in modo didattico e sobrio, senza gore.
 
 ## Come aprirlo
 
@@ -23,65 +30,69 @@ python3 -m http.server 8000
 # poi apri http://localhost:8000
 ```
 
-In alternativa carica la cartella su GitHub Pages (vedi sotto) e condividi il link con la classe.
+Oppure carica la cartella su GitHub Pages e condividi il link con la classe.
 
 ## Le tre modalità
 
-- **Explore freely** — esplora Verona con la guida-studente in terza persona.
-- **Guided story** — la guida cammina da sola tra le 6 scene in ordine (Prev / Next / Pause / Exit).
-- **2D accessible path** — stesse scene, letture, attività con gli oggetti e quiz senza 3D:
-  accessibile da tastiera e screen reader, buon contrasto, focus visibile, rispetto di
-  `prefers-reduced-motion`.
+- **Explore freely** — esplora le stanze sbloccate con la guida-studente in terza persona;
+  clicca una porta aperta (o la mappa in alto) per passare alla stanza successiva/precedente.
+- **Guided story** — la guida cammina tra le stanze in ordine cronologico
+  (Prev / Next / Pause / Exit); Next resta bloccato finché la stanza corrente non è completata.
+- **2D accessible path** — stesse 11 stanze senza 3D: schede bloccate finché la stanza
+  precedente non è completata, attività oggetto a click, hint, letture e quiz;
+  accessibile da tastiera e screen reader, focus visibile, `prefers-reduced-motion`.
 
-Link diretti: `?mode=guided`, `?mode=2d`, `?mode=free&scene=3` (scene da 1 a 6).
+Link diretti: `?mode=guided`, `?mode=2d`, `?mode=free&room=4`
+(stanze da 1 a 11; il link diretto sblocca fino a quella stanza, utile per l'insegnante).
 
 ## Controlli
 
-- **Muoversi:** joystick virtuale in basso a sinistra (trascina con dito o mouse in qualsiasi
-  direzione; più sposti il pomello, più la guida cammina veloce; rilascia per fermarti).
-  In alternativa su desktop restano i tasti W A S D.
-- **Camera:** trascina lo sfondo (a destra) per orbitare, rotella o pinch per zoom
-- **Scene:** clicca i cartelli luminosi numerati, oppure avvicinati e premi **E**
-- **Leggere:** clicca i cartelli in legno (avviso del Principe, invito al ballo, parole di
-  Giulietta, note del Frate, decreto di esilio, iscrizione della tomba) o il pulsante “Read” nel pannello
-- **Spostare oggetti:** trascina con mouse/dito gli oggetti luminosi dentro l’anello dorato
+- **Muoversi:** joystick virtuale in basso a sinistra (dito o mouse, direzione libera,
+  velocità proporzionale; rilascia per fermarti). Su desktop alternativa W A S D.
+  Niente frecce touch.
+- **Camera:** trascina lo sfondo per orbitare, rotella o pinch per zoom.
+- **Stanze:** avvicinati al cartello e premi **E**, clicca il cartello, la porta o la mappa.
+- **Leggere:** clicca i cartelli in legno o il pulsante “Read” nel pannello.
+- **Enigmi:** trascina l'oggetto luminoso nell'anello dorato, poi rispondi al quiz.
+  Se sei bloccato, usa **💡 Hint**: nessun punteggio perso.
 
-## Le 6 scene e gli oggetti
+## Le 11 stanze cronologiche
 
-| # | Scena | Parola | Oggetto da spostare |
-|---|-------|--------|--------------------|
-| 1 | Verona square — la faida | **feud** | stendardo della pace → fontana |
-| 2 | Capulet ball — amore a prima vista | **mask** | maschera dorata → Romeo |
-| 3 | The balcony — “What’s in a name?” | **balcony** | rosa rossa → sotto il balcone |
-| 4 | Friar Laurence’s cell — matrimonio segreto | **friar** | lettera → palo del messaggero |
-| 5 | Street duel / exile | **exile** | chiave → porta della città (si apre) |
-| 6 | The tomb — pozione e finale tragico | **potion** | candela → porta della tomba (si apre) |
+| # | Stanza | Parola | Enigma / oggetto |
+|---|--------|--------|------------------|
+| 1 | Verona Square — la faida | **feud** | stendardo della pace → fontana |
+| 2 | Capulet House — l'invito | **invitation** | biglietto d'invito → porta Capuleti |
+| 3 | The Ball — amore a prima vista | **mask** | maschera dorata → Romeo |
+| 4 | The Balcony — “What's in a name?” | **balcony** | rosa rossa → sotto il balcone |
+| 5 | Friar Laurence's Cell — matrimonio segreto | **friar** | anello nuziale → Frate |
+| 6 | The Street Duel | **duel** | spada caduta → anello della pace |
+| 7 | Exile to Mantua | **exile** | chiave → porta della città (si apre) |
+| 8 | Juliet's Room — Paride | **pressure** | anello di Paride → cofanetto |
+| 9 | The Friar's Plan | **letter** | lettera → palo del messaggero |
+| 10 | The Tomb — pozione e finale | **potion** | candela → porta della tomba (si apre) |
+| 11 | Epilogue — Peace, Too Late | **peace** | ramo d'ulivo → tra le statue |
 
-Ogni scena ha: testo B1 in 5 frasi semplici, citazione breve originale di Shakespeare con
-significato in B1, vocabolario (3 parole), attività con l’oggetto, lettura collegata e mini-quiz
-a 3 opzioni con feedback. Rispondendo bene si colleziona la parola-badge; contatore oggetti 0/6
-sempre visibile in alto.
+Ogni stanza ha: testo B1 in 5 frasi semplici, citazione breve originale di Shakespeare con
+significato in B1, vocabolario (3 parole), lettura collegata, enigma con oggetto, hint e
+mini-quiz a 3 opzioni con feedback gentile. Oggetto + quiz completati = porta successiva aperta,
+parola-badge e oggetto in inventario. Indicatore “Room X of 11” sempre visibile.
 
-Il trattamento delle morti (Mercuzio, Tebaldo, Romeo, Giulietta) è didattico e sobrio:
-nessuna scena cruenta, duello stilizzato con spade abbassate in posa teatrale.
+## Pubblicazione su GitHub Pages
 
-## Pubblicazione futura su GitHub Pages
+1. Repository pubblico (es. `romeo-juliet-3d`).
+2. Carica **tutto il contenuto** di questa cartella nella root
+   (index.html, app.css, app.js, assets/, README.md, preview.png).
+3. Settings → Pages → *Deploy from a branch*, branch `main`, cartella `/(root)`.
+4. Dopo un minuto: `https://<utente>.github.io/romeo-juliet-3d/`.
 
-1. Crea un repository pubblico (es. `romeo-juliet-3d`).
-2. Carica **tutto il contenuto** di questa cartella nella root del repository
-   (index.html, app.css, app.js, assets/, README.md).
-3. Settings → Pages → Source: *Deploy from a branch*, branch `main`, cartella `/(root)`.
-4. Dopo un minuto il sito è su `https://<utente>.github.io/romeo-juliet-3d/`.
-
-Three.js è incluso localmente in `assets/lib/` (con licenza MIT): nessuna CDN, funziona anche
-con rete scolastica filtrata.
+Three.js è incluso localmente in `assets/lib/` (licenza MIT): nessuna CDN.
 
 ## Struttura
 
 ```
-index.html   schermata iniziale, HUD, pannello scena, lettore, percorso 2D
+index.html   schermata iniziale, HUD, mappa stanze, pannello, lettore, percorso 2D
 app.css      stile rinascimentale, responsive, accessibilità
-app.js       contenuti B1 + mondo 3D Three.js + interazioni
+app.js       contenuti B1 + mondo 3D Three.js + porte/enigmi/interazioni
 assets/lib/  three.module.js locale + licenza
 preview.png  anteprima
 ```

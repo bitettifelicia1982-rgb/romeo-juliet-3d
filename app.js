@@ -7,6 +7,7 @@ const SCENES = [
   {
     id:'square', act:'Act 1 · Verona square', title:'Two Families, One Feud', word:'feud',
     pos:[-19,11], view:[-15.5,14.5], color:0xb5533c,
+    hint:'Find the white peace banner near the market side of the square and drag it to the golden ring by the fountain. Then answer the quiz.', door:[-14.8,14.8],
     bullets:[
       'Verona is a beautiful city, but two rich families hate each other.',
       'The Montagues and the Capulets have an old feud. Nobody remembers why it started.',
@@ -24,8 +25,29 @@ const SCENES = [
       ok:'Correct! The street fights make Verona dangerous.'}
   },
   {
+    id:'capulet-house', act:'Act 1 · Capulet house', title:'The Invitation', word:'invitation',
+    pos:[-20,0], view:[-16,3.5], color:0xc9973f, cam:9,
+    hint:'Find the invitation card on the servant’s table and drag it to the golden ring by the Capulet door. Then answer the quiz.', door:[-14.4,2.8],
+    bullets:[
+      'Lord Capulet plans a great masked ball at his house tonight.',
+      'Paris wants to marry Juliet. Lord Capulet says: come to the ball and talk to her.',
+      'A servant must invite all the guests, but he cannot read the guest list!',
+      'In the street, the servant asks Romeo to read the names for him.',
+      'Romeo sees the list. Rosaline will be at the ball — so Romeo decides to go.'
+    ],
+    quote:'“My house and welcome on their pleasure stay.”',
+    meaning:'Meaning: Lord Capulet welcomes his guests to enjoy his house and his party.',
+    vocab:[['invitation','a card that asks you to come to a party'],['guest','a person invited to a party'],['list','names written one under another']],
+    object:{id:'invitationCard', name:'invitation card', task:'Drag the invitation card to the ring by the Capulet door. The guests must know about the ball!',
+      done:'The invitation is ready. Tonight, the Capulet house will be full of music and masks.'},
+    read:'guestList',
+    quiz:{q:'Why does Romeo decide to go to the Capulet ball?', opts:['He wants to dance with Paris','Rosaline will be there','Lord Capulet invites him'], correct:1,
+      ok:'Correct! Romeo hopes to see Rosaline — but he will meet Juliet instead.'}
+  },
+  {
     id:'ball', act:'Act 1 · Capulet palace', title:'The Masked Ball', word:'mask',
     pos:[-20,-11], view:[-16,-7.5], color:0x8c1d2f,
+    hint:'The golden mask is on the left side of the ballroom. Drag it to Romeo by the columns, then answer the quiz.', door:[-14.2,-14.8],
     bullets:[
       'Lord Capulet gives a great ball with music, candles and dancing.',
       'Romeo goes to the ball with a mask. He is a Montague, so it is dangerous!',
@@ -44,7 +66,8 @@ const SCENES = [
   },
   {
     id:'balcony', act:'Act 2 · Capulet garden, night', title:'The Balcony', word:'balcony',
-    pos:[0,-12.5], view:[0,-7], color:0x2e5e8c,
+    pos:[0,-12.5], view:[0,-7], color:0x2e5e8c, cam:13,
+    hint:'Look for the red rose in the garden. Drag it to the ring under the balcony, then answer the quiz.', door:[4.8,-8.2],
     bullets:[
       'At night, Romeo climbs into the Capulet garden. It is very dangerous.',
       'Juliet comes to her balcony. She talks to the stars about Romeo.',
@@ -64,6 +87,7 @@ const SCENES = [
   {
     id:'friar', act:'Act 2 · Friar Laurence’s cell', title:'The Secret Marriage', word:'friar',
     pos:[18,-11], view:[14.5,-7.5], color:0x5a6e46,
+    hint:'Find the small golden ring on the Friar’s table and drag it to the ring of light by the Friar. Then answer the quiz.', door:[22.6,-12.8],
     bullets:[
       'Friar Laurence is a kind old man. He knows plants, herbs and medicine.',
       'Romeo asks him: please marry Juliet and me today, in secret.',
@@ -74,25 +98,46 @@ const SCENES = [
     quote:'“For this alliance may so happy prove / To turn your households’ rancour to pure love.”',
     meaning:'Meaning: The Friar hopes this marriage can change the families’ hate into love.',
     vocab:[['friar','a religious man who lives simply'],['secret','known by very few people'],['marry','to become husband and wife']],
-    object:{id:'letter', name:'Friar’s letter', task:'Drag the Friar’s letter to the messenger’s post by the road.',
-      done:'The letter is with the messenger. Remember it — later, it will not arrive in time.'},
-    read:'potionNote',
+    object:{id:'ring', name:'wedding ring', task:'Drag the golden wedding ring to the Friar. Romeo and Juliet marry in secret.',
+      done:'The ring is with the Friar. Romeo and Juliet are now husband and wife — in secret.'},
+    read:'weddingVow',
     quiz:{q:'Why does the Friar marry Romeo and Juliet?', opts:['He wants money','He hopes it brings peace to the families','Juliet’s father asks him'], correct:1,
       ok:'Correct! The Friar hopes love can end the feud.'}
   },
   {
-    id:'duel', act:'Act 3 · A street in Verona', title:'The Duel and Exile', word:'exile',
+    id:'duel', act:'Act 3 · A street in Verona', title:'The Street Duel', word:'duel',
     pos:[20,3], view:[16,6.5], color:0x704214,
+    hint:'Find the fallen sword in the street and drag it to the peace ring. Verona needs no more swords. Then answer the quiz.', door:[24.2,6.8],
     bullets:[
       'Tybalt, Juliet’s cousin, wants to fight Romeo. Romeo says no: now they are family.',
       'Mercutio, Romeo’s best friend, fights Tybalt instead — and Mercutio dies.',
       'Romeo is full of anger and sorrow. He fights Tybalt, and Tybalt dies too.',
-      'The Prince does not kill Romeo, but he exiles him from Verona forever.',
-      'Romeo must leave Juliet and go to Mantua. Their happiness is broken.'
+      'In one terrible hour, the secret marriage becomes a tragedy.',
+      'The Prince arrives. What will he do to Romeo?'
     ],
     quote:'“A plague o’ both your houses!”',
     meaning:'Meaning: Mercutio curses both families. Their feud kills innocent people.',
-    vocab:[['duel','a fight between two people with swords'],['exile','to force someone to leave their home city'],['sorrow','great sadness']],
+    vocab:[['duel','a fight between two people with swords'],['cousin','the child of your aunt or uncle'],['sorrow','great sadness']],
+    object:{id:'sword', name:'fallen sword', task:'Drag the fallen sword to the peace ring. Put the weapon down, Verona.',
+      done:'The sword is down. But Mercutio and Tybalt are dead, and Romeo is in danger.'},
+    read:'decree',
+    quiz:{q:'Why does Romeo first refuse to fight Tybalt?', opts:['He is afraid of swords','Tybalt is now his family by marriage','Mercutio asks him to stop'], correct:1,
+      ok:'Correct! Romeo has just married Juliet, so Tybalt is his cousin-in-law.'}
+  },
+  {
+    id:'exile', act:'Act 3 · Verona gate', title:'Exile to Mantua', word:'exile',
+    pos:[26,3], view:[22.5,6.8], color:0x8a6420,
+    hint:'Find the big city key near the decree board and drag it to the gate ring to open the Verona gate. Then answer the quiz.', door:[25.2,9.2],
+    bullets:[
+      'The Prince does not kill Romeo, but he exiles him from Verona forever.',
+      'Romeo cries in the Friar’s cell: exile is worse than death.',
+      'Juliet is in Verona. Romeo must live far away in Mantua.',
+      'Before he leaves, Romeo climbs to Juliet’s room for one last night.',
+      'At sunrise, he rides away. Their happiness is broken.'
+    ],
+    quote:'“There is no world without Verona walls.”',
+    meaning:'Meaning: For Romeo, life outside Verona — without Juliet — is not real life.',
+    vocab:[['exile','to force someone to leave their home city'],['forever','for all time'],['sunrise','when the sun comes up in the morning']],
     object:{id:'key', name:'city gate key', task:'Drag the big key to the exile gate. Romeo must leave Verona.',
       done:'The gate opens. Romeo rides to Mantua, far from Juliet.'},
     read:'decree',
@@ -100,11 +145,52 @@ const SCENES = [
       ok:'Correct! Romeo must live in Mantua, away from Juliet.'}
   },
   {
+    id:'juliet-room', act:'Act 3 · Juliet’s room', title:'Juliet Must Marry Paris', word:'pressure',
+    pos:[7,3], view:[7,4.8], color:0xa34a6e, cam:5.5,
+    hint:'Find Paris’s ring on Juliet’s table and drag it back to the jewellery box. Juliet does not want this marriage. Then answer the quiz.', door:[11.2,6.2],
+    bullets:[
+      'Juliet’s parents have a plan: she must marry Paris on Thursday.',
+      'Juliet says no. She is already married to Romeo — but her parents do not know.',
+      'Lord Capulet is furious. He says: marry Paris, or leave my house!',
+      'Even the Nurse tells Juliet to marry Paris. Juliet feels completely alone.',
+      'She runs to Friar Laurence: “Give me a plan, or I will die.”'
+    ],
+    quote:'“Hang thee, young baggage! Disobedient wretch!”',
+    meaning:'Meaning: Lord Capulet shouts at Juliet. He is angry because she refuses Paris.',
+    vocab:[['pressure','strong force from people who want you to do something'],['refuse','to say no to something'],['alone','without help from anyone']],
+    object:{id:'parisRing', name:'Paris’s ring', task:'Drag Paris’s ring back to the jewellery box. Juliet refuses this marriage.',
+      done:'The ring is back in the box. Juliet will ask the Friar for a secret plan.'},
+    read:'julietLetter',
+    quiz:{q:'Why can Juliet not marry Paris?', opts:['She is already married to Romeo','She does not like parties','Paris lives in Mantua'], correct:0,
+      ok:'Correct! Juliet is secretly Romeo’s wife.'}
+  },
+  {
+    id:'friar-plan', act:'Act 4 · Friar Laurence’s garden', title:'The Friar’s Plan', word:'letter',
+    pos:[18,-4], view:[14.5,-.5], color:0x3f6e4a, cam:9,
+    hint:'Find the Friar’s letter by the herb table and drag it to the messenger’s post. The letter must reach Romeo in Mantua. Then answer the quiz.', door:[22.4,-.8],
+    bullets:[
+      'The Friar has a clever, dangerous plan to save Juliet.',
+      'Juliet will drink a potion and sleep like a dead person for two days.',
+      'Her family will put her in the Capulet tomb. Then she will wake up.',
+      'The Friar will send a letter to Romeo in Mantua to explain everything.',
+      'Romeo will come at night and take Juliet away. But the plan needs perfect timing.'
+    ],
+    quote:'“Take thou this vial, being then in bed…”',
+    meaning:'Meaning: The Friar gives Juliet a small bottle — the sleeping potion — to drink in bed.',
+    vocab:[['plan','an idea for what to do'],['vial','a very small bottle'],['timing','choosing the right moment']],
+    object:{id:'letter', name:'Friar’s letter', task:'Drag the Friar’s letter to the messenger’s post. Romeo must read it in Mantua!',
+      done:'The letter is with the messenger. Remember it — later, it will not arrive in time.'},
+    read:'potionNote',
+    quiz:{q:'What must Romeo read in Mantua?', opts:['The guest list','The Friar’s letter about the plan','The Prince’s decree'], correct:1,
+      ok:'Correct! Without the letter, Romeo will think Juliet is really dead.'}
+  },
+  {
     id:'tomb', act:'Acts 4–5 · The Capulet tomb', title:'The Potion and the Tomb', word:'potion',
     pos:[19,13], view:[15,10], color:0x3d3554,
+    hint:'Find the candle near the graves and drag it to the tomb door ring to light the dark crypt. Then answer the quiz.', door:[14.6,15.8],
     bullets:[
-      'Juliet’s father wants her to marry Paris. Juliet asks the Friar for help.',
-      'The Friar gives her a potion. She will sleep like a dead person for two days.',
+      'Juliet drinks the potion. She sleeps like a dead person, and her family puts her in the tomb.',
+      'Friar John cannot deliver the letter. A plague stops him on the road.',
       'His letter to Romeo does not arrive. Romeo hears only: “Juliet is dead.”',
       'In the tomb, Romeo drinks poison. Juliet wakes, sees him, and dies too.',
       'The two families finally make peace — but too late. Love ends the feud.'
@@ -117,7 +203,28 @@ const SCENES = [
     read:'tombStone',
     quiz:{q:'Why does the Friar’s plan fail?', opts:['The potion is water','The letter does not arrive in time','Juliet wakes too early'], correct:1,
       ok:'Correct! Bad timing and one lost letter destroy the plan.'}
+  }  ,
+  {
+    id:'epilogue', act:'Epilogue · Peace garden', title:'Peace, Too Late', word:'peace',
+    pos:[2,13], view:[2,16.9], color:0x6f9a63, cam:8,
+    hint:'Find the olive branch and drag it to the ring between the two statues. Then answer the final reflection quiz.', door:null,
+    bullets:[
+      'The Prince shows Verona the bodies of Romeo and Juliet.',
+      'He says: see what your hate has done. Heaven has punished you all.',
+      'Lord Montague and Lord Capulet finally shake hands. The feud is over.',
+      'They promise golden statues of Romeo and Juliet in Verona.',
+      'Their love ends the hate — but the price is two young lives.'
+    ],
+    quote:'“O brother Montague, give me thy hand.”',
+    meaning:'Meaning: Lord Capulet asks for peace. The two old enemies become friends at last.',
+    vocab:[['peace','no more fighting; calm and friendship'],['statue','a figure made of stone or metal'],['price','what you must give or lose for something']],
+    object:{id:'olive', name:'olive branch', task:'Drag the olive branch to the ring between the statues. Verona chooses peace.',
+      done:'The olive branch rests between the statues. The story ends — and Verona remembers.'},
+    read:'peaceProclamation',
+    quiz:{q:'What finally ends the feud?', opts:['A new Prince','The death of Romeo and Juliet','A wedding party'], correct:1,
+      ok:'Correct! Only the tragedy makes the families stop hating each other.'}
   }
+
 ];
 
 const READINGS = {
@@ -151,7 +258,30 @@ const READINGS = {
     Their love was stronger than hate,
     but their story ended in sorrow.</p>
     <p>Verona, remember them — and keep the peace.</p></div>
-    <p>The Montagues and Capulets build golden statues of the lovers. The feud is over.</p>`}
+    <p>The Montagues and Capulets build golden statues of the lovers. The feud is over.</p>`},
+  guestList:{title:'The Guest List', body:`<div class="letter"><p><strong>Tonight at the Capulet house</strong></p>
+    <p>Count Paris, Mercutio, Rosaline, Tybalt, the Nurse’s friends,
+    and all the young ladies of Verona.</p>
+    <p>Music and dancing from nine o’clock. Masks are welcome.</p></div>
+    <p>Romeo reads the list for the servant — and sees Rosaline’s name.
+    That is why he goes to the ball.</p>`},
+  weddingVow:{title:'The Secret Vow', body:`<div class="letter"><p>Romeo and Juliet stand before Friar Laurence.</p>
+    <p>“I take you as my wife.”<br>“I take you as my husband.”</p>
+    <p>No music, no guests, no family — only love and a ring.</p></div>
+    <p>The Friar hopes this secret marriage will one day bring peace to Verona.</p>`},
+  julietLetter:{title:'Juliet’s Diary', body:`<div class="letter"><p>Dear diary,</p>
+    <p>My father wants me to marry Paris. My mother will not help me.
+    Even my Nurse says yes to Paris.</p>
+    <p>I am Romeo’s wife. I cannot marry another man.
+    Tomorrow I will go to Friar Laurence. He must help me.</p></div>
+    <p>Juliet is brave, but she is completely alone.</p>`},
+  peaceProclamation:{title:'Peace in Verona', body:`<div class="letter"><p><strong>By order of the Prince</strong></p>
+    <p>Montagues and Capulets will fight no more.
+    Two golden statues will stand in Verona:
+    Romeo and Juliet, together forever.</p>
+    <p>Remember their story. Keep the peace.</p></div>
+    <p>Discussion: was the tragedy caused by fate, by the feud, or by bad timing?</p>`}
+
 };
 
 const $ = s => document.querySelector(s);
@@ -160,8 +290,37 @@ if ('ontouchstart' in window) document.body.classList.add('touch');
 
 const state = {
   mode:'start', currentScene:-1, guidedIndex:0, guidedPaused:false,
-  words:new Set(), objects:new Set(), carried2d:new Set()
+  words:new Set(), objects:new Set(), carried2d:new Set(),
+  unlocked:1, completed:new Set()   // escape-room rooms: complete object+quiz to unlock the next door
 };
+function isUnlocked(i){ return i < state.unlocked; }
+function roomDone(i){
+  const sc = SCENES[i];
+  return state.objects.has(sc.object.id) && state.words.has(sc.word);
+}
+function checkRoomComplete(i){
+  if (i<0 || !roomDone(i)) return;
+  const wasNew = !state.completed.has(SCENES[i].id);
+  state.completed.add(SCENES[i].id);
+  if (i+1 < SCENES.length && state.unlocked < i+2){
+    state.unlocked = i+2;
+    toast(`🔓 Room ${i+1} complete! The door to Room ${i+2}: ${SCENES[i+1].title} is now open.`);
+    if (window.__rj3d && window.__rj3d.openDoor) window.__rj3d.openDoor(i);
+  } else if (wasNew && i+1===SCENES.length){
+    toast('🏆 You finished all 11 rooms. Verona is at peace — well done, explorer!');
+  }
+  updateProgress(); buildRoomMap(); refreshPanelNav();
+  if (state.mode==='2d') build2D();
+}
+function lockedMessage(i){
+  const prev = SCENES[i-1];
+  const needObj = prev && !state.objects.has(prev.object.id);
+  const needQuiz = prev && !state.words.has(prev.word);
+  const parts = [];
+  if (needObj) parts.push(`move the ${prev.object.name}`);
+  if (needQuiz) parts.push('answer the quiz');
+  return `🔒 Room ${i+1} is locked. First finish Room ${i}: ${parts.join(' and ') || 'complete the room'}. No hurry — explore and read.`;
+}
 
 function announce(msg){ $('#liveRegion').textContent = msg; }
 let toastTimer = 0;
@@ -172,14 +331,20 @@ function toast(msg){
   toastTimer = setTimeout(()=>{ t.style.display='none'; }, 5200);
 }
 function updateProgress(){
+  const roomNow = state.currentScene>=0 ? state.currentScene+1 : Math.min(state.unlocked, SCENES.length);
   $('#progressPill').textContent =
-    `Progress: ${state.words.size} / 6 story words · Objects: ${state.objects.size} / 6`;
+    `Room ${roomNow} of ${SCENES.length} · Words: ${state.words.size}/${SCENES.length} · Objects: ${state.objects.size}/${SCENES.length}`;
+  const inv = $('#inventory');
+  if (inv){
+    const items = SCENES.filter(sc=>state.objects.has(sc.object.id)).map(sc=>sc.object.name);
+    inv.textContent = items.length ? `🎒 Inventory: ${items.join(' · ')}` : '🎒 Inventory: empty — find the glowing object in each room.';
+  }
   const pp = $('#pathProgress');
-  if (pp) pp.textContent = `Words: ${state.words.size}/6 · Objects: ${state.objects.size}/6.`;
+  if (pp) pp.textContent = `Rooms unlocked: ${state.unlocked}/${SCENES.length} · Words: ${state.words.size}/${SCENES.length} · Objects: ${state.objects.size}/${SCENES.length}.`;
   document.querySelectorAll('#badges .badge').forEach((b,i)=>{
     b.classList.toggle('got', state.words.has(SCENES[i].word));
   });
-  document.querySelectorAll('#finaleBox').forEach(f=>f.classList.toggle('show', state.words.size===6));
+  document.querySelectorAll('#finaleBox').forEach(f=>f.classList.toggle('show', state.words.size===SCENES.length));
 }
 function buildBadges(){
   $('#badges').innerHTML = SCENES.map(s=>`<span class="badge">${s.word}</span>`).join('');
@@ -191,6 +356,7 @@ function completeObject(scene, from2d=false){
   }
   updateProgress(); refreshObjectUI(); refresh2DObjects();
   if (window.__rj3d) window.__rj3d.markObjectDone(scene.object.id, from2d);
+  checkRoomComplete(SCENES.indexOf(scene));
 }
 function refreshObjectUI(){
   if (state.currentScene < 0) return;
@@ -213,10 +379,11 @@ function renderQuiz(container, scene){
         b.classList.add('correct');
         if (!state.words.has(scene.word)){
           state.words.add(scene.word);
-          toast(`You collected the story word “${scene.word}”! (${state.words.size}/6)`);
+          toast(`You collected the story word “${scene.word}”! (${state.words.size}/${SCENES.length})`);
         }
         fb.textContent = '✓ ' + scene.quiz.ok;
         updateProgress(); refreshAllQuizzes();
+        checkRoomComplete(SCENES.indexOf(scene));
       } else {
         b.classList.add('wrong');
         fb.textContent = 'Not quite. Read the scene again and try another answer.';
@@ -231,10 +398,11 @@ function refreshAllQuizzes(){
   if (state.currentScene >= 0) renderQuiz($('#panelQuiz'), SCENES[state.currentScene]);
 }
 function openScene(index, {focus=true}={}){
+  if (!isUnlocked(index)){ toast(lockedMessage(index)); return false; }
   state.currentScene = index;
   const s = SCENES[index];
   $('#panelAct').textContent = s.act;
-  $('#panelTitle').textContent = `${index+1}. ${s.title}`;
+  $('#panelTitle').textContent = `Room ${index+1} of ${SCENES.length}: ${s.title}`;
   $('#panelBullets').innerHTML = s.bullets.map(b=>`<li>${b}</li>`).join('');
   $('#panelQuote').textContent = s.quote;
   $('#panelQuoteMeaning').textContent = s.meaning;
@@ -244,11 +412,62 @@ function openScene(index, {focus=true}={}){
   $('#panelRead').innerHTML = `<button class="btn small secondary" id="btnRead">📖 Read: ${r.title}</button>`;
   $('#btnRead').addEventListener('click', ()=>openReader(s.read));
   renderQuiz($('#panelQuiz'), s);
+  refreshPanelNav();
   const panel = $('#panel');
   panel.classList.add('open'); panel.setAttribute('aria-hidden','false');
   updateProgress();
-  announce(`Scene ${index+1}: ${s.title}`);
+  announce(`Room ${index+1} of ${SCENES.length}: ${s.title}`);
   if (focus) $('#closePanel').focus({preventScroll:true});
+}
+function refreshPanelNav(){
+  const nav = $('#panelNav'); if (!nav || state.currentScene<0) return;
+  const i = state.currentScene, s = SCENES[i];
+  const done = roomDone(i);
+  const nextLocked = i+1<SCENES.length && !isUnlocked(i+1);
+  nav.innerHTML = `
+    <button class="btn small ghost" id="btnPrevRoom" ${i===0?'disabled':''}>← Room ${i}</button>
+    <button class="btn small secondary" id="btnHint">💡 Hint</button>
+    ${i+1<SCENES.length
+      ? `<button class="btn small" id="btnNextRoom">${nextLocked?'🔒':'🚪'} Room ${i+2}: ${SCENES[i+1].title}</button>`
+      : `<span class="room-done">${done?'🏆 Final room complete':'Final room'}</span>`}
+    <p class="door-status">${done
+      ? (i+1<SCENES.length ? `✓ Room complete — the door to Room ${i+2} is open.` : '✓ Story complete. Discuss: fate, feud, or bad timing?')
+      : `To open the next door: ${state.objects.has(s.object.id)?'✓ object done':'move the '+s.object.name} · ${state.words.has(s.word)?'✓ quiz done':'answer the quiz'}.`}</p>
+    <p class="hint-text" id="hintText" hidden>💡 ${s.hint||''}</p>`;
+  const prev=$('#btnPrevRoom'), next=$('#btnNextRoom'), hint=$('#btnHint');
+  if (prev) prev.addEventListener('click', ()=>goToRoom(i-1));
+  if (next) next.addEventListener('click', ()=>{
+    if (!isUnlocked(i+1)){ toast(lockedMessage(i+1)); return; }
+    goToRoom(i+1);
+  });
+  if (hint) hint.addEventListener('click', ()=>{ $('#hintText').hidden=false; });
+}
+function goToRoom(i){
+  if (!isUnlocked(i)){ toast(lockedMessage(i)); return; }
+  if (state.mode==='2d'){
+    const card=document.querySelector(`[data-card="${i}"]`);
+    if (card) card.scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:'start'});
+    return;
+  }
+  if (window.__rj3d && window.__rj3d.goToRoom) window.__rj3d.goToRoom(i);
+  else { pendingScene=i; enter3D(state.mode==='guided'?'guided':'free'); }
+}
+function buildRoomMap(){
+  const map=$('#roomMap'); if(!map) return;
+  map.innerHTML = SCENES.map((sc,i)=>{
+    const locked=!isUnlocked(i), done=state.completed.has(sc.id);
+    return `<button class="room-dot${done?' done':''}${locked?' locked':''}${i===state.currentScene?' current':''}"
+      data-room="${i}" ${locked?'aria-disabled="true"':''}
+      title="${locked?('Locked — finish Room '+i):('Room '+(i+1)+': '+sc.title)}"
+      aria-label="Room ${i+1}: ${sc.title}${locked?', locked':done?', complete':''}">${done?'✓':locked?'🔒':i+1}</button>`;
+  }).join('<span class="room-link" aria-hidden="true"></span>');
+  map.querySelectorAll('[data-room]').forEach(b=>b.addEventListener('click',()=>{
+    const i=+b.dataset.room;
+    if (!isUnlocked(i)){ toast(lockedMessage(i)); return; }
+    if (state.mode==='2d') goToRoom(i);
+    else if (state.mode==='start'){ pendingScene=i; enter3D('free'); }
+    else goToRoom(i);
+  }));
 }
 function closePanel(){
   const panel = $('#panel');
@@ -278,10 +497,16 @@ document.addEventListener('keydown', e=>{
 
 /* ---------- 2D accessible path ---------- */
 function build2D(){
-  $('#cards').innerHTML = SCENES.map((s,i)=>`
-    <article class="card" aria-labelledby="cardTitle${i}">
+  $('#cards').innerHTML = SCENES.map((s,i)=> !isUnlocked(i) ? `
+    <article class="card locked-card" data-card="${i}" aria-labelledby="cardTitle${i}">
       <p class="act">${s.act}</p>
-      <h3 id="cardTitle${i}">${i+1}. ${s.title}</h3>
+      <h3 id="cardTitle${i}">🔒 Room ${i+1} of ${SCENES.length}: ${s.title}</h3>
+      <p>${lockedMessage(i)}</p>
+      <p class="hint-text">💡 Hint for the room before: ${SCENES[i-1].hint||''}</p>
+    </article>` : `
+    <article class="card" data-card="${i}" aria-labelledby="cardTitle${i}">
+      <p class="act">${s.act}</p>
+      <h3 id="cardTitle${i}">Room ${i+1} of ${SCENES.length}: ${s.title} ${state.completed.has(s.id)?'✓':''}</h3>
       <ul>${s.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
       <blockquote class="quote"><p>${s.quote}</p><footer>${s.meaning}</footer></blockquote>
       <div class="chips">${s.vocab.map(([w,d])=>`<span class="chip"><b>${w}</b> — ${d}</span>`).join('')}</div>
@@ -296,8 +521,13 @@ function build2D(){
         <p class="object-feedback" aria-live="polite"></p>
       </div>
       <div class="read-row"><button class="btn small secondary" data-read="${s.read}">📖 Read: ${READINGS[s.read].title}</button></div>
+      <div class="read-row"><button class="btn small ghost" data-hint="${i}">💡 Hint</button></div>
+      <p class="hint-text" data-hint-text="${i}" hidden>💡 ${s.hint||''}</p>
       <div class="quiz" data-quiz="${i}"></div>
     </article>`).join('');
+  document.querySelectorAll('[data-hint]').forEach(b=>b.addEventListener('click',()=>{
+    const t=document.querySelector(`[data-hint-text="${b.dataset.hint}"]`); if(t) t.hidden=false;
+  }));
   document.querySelectorAll('[data-read]').forEach(b=>
     b.addEventListener('click', ()=>openReader(b.dataset.read)));
   document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click', ()=>{
@@ -340,6 +570,7 @@ function showStart(){
   $('#hud').style.display = 'none';
   $('#controlsHelp').style.display = 'none';
   $('#guidedBar').style.display = 'none';
+  $('#roomMap').style.display='none'; $('#inventory').style.display='none';
   $('#joystick').classList.remove('on'); resetJoystick();
   $('#path2d').classList.remove('open');
   closePanel();
@@ -351,6 +582,7 @@ function enter3D(mode){
   $('#hud').style.display = 'flex';
   $('#controlsHelp').style.display = 'block';
   $('#joystick').classList.add('on');
+  $('#roomMap').style.display='flex'; $('#inventory').style.display='block'; buildRoomMap();
   $('#guidedBar').style.display = mode==='guided' ? 'flex' : 'none';
   init3D().catch(showFallback);
 }
@@ -360,9 +592,10 @@ function show2D(){
   $('#hud').style.display = 'none';
   $('#controlsHelp').style.display = 'none';
   $('#guidedBar').style.display = 'none';
+  $('#roomMap').style.display='flex'; $('#inventory').style.display='none';
   $('#joystick').classList.remove('on'); resetJoystick();
   closePanel();
-  build2D();
+  build2D(); buildRoomMap();
   $('#path2d').classList.add('open');
   updateProgress();
 }
@@ -374,10 +607,12 @@ $('#btnHome').addEventListener('click', showStart);
 $('#btnBackFrom2d').addEventListener('click', showStart);
 
 function guidedGo(index){
-  state.guidedIndex = Math.max(0, Math.min(SCENES.length-1, index));
+  index = Math.max(0, Math.min(SCENES.length-1, index));
+  if (!isUnlocked(index)){ toast(lockedMessage(index)); return; }
+  state.guidedIndex = index;
   state.guidedPaused = false;
   $('#gPause').textContent = 'Pause';
-  $('#gWhere').textContent = `Scene ${state.guidedIndex+1} / 6 · ${SCENES[state.guidedIndex].title}`;
+  $('#gWhere').textContent = `Room ${state.guidedIndex+1} / ${SCENES.length} · ${SCENES[state.guidedIndex].title}`;
   if (window.__rj3d) window.__rj3d.walkToScene(state.guidedIndex);
   else pendingGuided = state.guidedIndex;
 }
@@ -403,7 +638,7 @@ function showFallback(err){
     You can still live the whole story in the <button class="btn small" id="fb2d">2D accessible path</button>.`;
   $('#fb2d').addEventListener('click', ()=>{ f.style.display='none'; show2D(); });
 }
-buildBadges(); updateProgress();
+buildBadges(); updateProgress(); buildRoomMap();
 
 /* ============================================================
    3D Verona — detailed Renaissance city, procedural PBR textures
@@ -557,7 +792,7 @@ function textSprite(text, {size=44, fg='#fff3da', bg='rgba(43,29,22,.82)', scale
   x.textAlign='center'; x.textBaseline='middle';
   x.fillText(text,256,66);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:t, transparent:true, depthTest:false}));
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:t, transparent:true, depthTest:true}));
   s.scale.set(3.4*scale, .85*scale, 1);
   return s;
 }
@@ -820,7 +1055,7 @@ function buildWorld(){
   scene.add(new THREE.HemisphereLight(0xaebfe8,0x7a5638,1.25));
   const sun = new THREE.DirectionalLight(0xffc088,2.6);
   sun.position.set(-38,34,18); sun.castShadow = true;
-  sun.shadow.mapSize.set(1536,1536);
+  sun.shadow.mapSize.set(1024,1024);
   sun.shadow.camera.left=-46; sun.shadow.camera.right=46;
   sun.shadow.camera.top=36; sun.shadow.camera.bottom=-36;
   sun.shadow.camera.far=120; sun.shadow.bias=-0.0006;
@@ -1186,9 +1421,229 @@ function buildWorld(){
   torch(15.8,12.6,2.5,true); torch(22.4,12.6,2.5,false);
   addReadable('tombStone', signBoard(['CAPULET TOMB','Romeo & Juliet','Remember them']), 15.2,1.75,11.2,.55);
 
+  buildNewRooms();
   buildSceneMarkers();
   buildObjects();
+  buildDoors();
 }
+
+/* ---------- new chronological rooms: Capulet house, Juliet's room, Friar's plan, epilogue ---------- */
+function buildNewRooms(){
+  const stoneM2 = mat({map:TEX.stone,roughness:.9});
+  const marbleM2 = mat({map:TEX.marble,roughness:.4});
+  const ivyM2b = mat({color:0x47703c,roughness:1});
+
+  /* Room 2: Capulet house entrance hall (west side, between square and ball) */
+  const hall = new THREE.Group();
+  hall.add(box(4.5,8,11,mat({map:TEX.plaster('#e9d3ae'),roughness:.92}),-3.2,4,0));
+  hall.add(box(5,.5,11.4,stoneM2,-3.2,.25,0));
+  const hallRoof=new THREE.Mesh(new THREE.ConeGeometry(6.8,2.4,4),mat({map:TEX.roof,roughness:.95}));
+  hallRoof.rotation.y=Math.PI/4; hallRoof.scale.set(.62,1,1.25); hallRoof.position.set(-3.2,9.2,0); hallRoof.castShadow=true; hall.add(hallRoof);
+  for (const z of [-3.6,0,3.6]){
+    const win=archedWindow(.95,1.7,true); win.position.set(-.92,5.6,z); win.rotation.y=Math.PI/2; hall.add(win);
+    const win2=archedWindow(.85,1.45,z!==0); win2.position.set(-.92,2.9,z); win2.rotation.y=Math.PI/2; hall.add(win2);
+  }
+  // grand door facing east
+  hall.add(box(.18,3.1,1.9,stoneM2,-.9,1.55,0));
+  hall.add(box(.22,2.85,1.55,mat({map:TEX.wood,roughness:.88}),-.86,1.43,0));
+  hall.add(sph(.08,mat({color:0xc9973f,metalness:.8,roughness:.3}),-.72,1.45,.55));
+  const hallSign=textSprite('Capulet House',{scale:.9}); hallSign.position.set(-.4,4.15,0); hall.add(hallSign);
+  // servant's table with guest list, candles, goblets
+  const sTable=new THREE.Group();
+  sTable.add(box(2.6,.14,1.25,mat({map:TEX.wood,roughness:.9}),0,.95,0));
+  for (const [px,pz] of [[-1.15,-.5],[1.15,-.5],[-1.15,.5],[1.15,.5]])
+    sTable.add(box(.12,.95,.12,mat({map:TEX.wood,roughness:.9}),px,.48,pz));
+  sTable.add(box(1.15,.04,.8,mat({color:0xf6ead2,roughness:.9}),-.35,1.05,0)); // guest list
+  for (let i=0;i<4;i++) sTable.add(box(.85,.015,.05,mat({color:0x8a6420,roughness:.8}),-.35,1.08,-.24+i*.16));
+  candle(.85,1.02,-.32,sTable,true); candle(.85,1.02,.35,sTable,false);
+  for (let i=0;i<3;i++) sTable.add(cyl(.07,.045,.2,mat({color:0xc9973f,metalness:.85,roughness:.25}),.25+i*.3,1.12,.42,10));
+  sTable.position.set(1.8,0,1.6); sTable.rotation.y=.25; hall.add(sTable);
+  banner(-19.2,4.8,'#8c1d2f',.4);
+  torch(-16.8,3.8,2.6,true); torch(-16.8,-3.8,2.6,false);
+  hall.position.set(-20,0,0); scene.add(hall);
+  addCollider(-23.2,0,2.4,5.6); addCollider(-18.2,1.6,1.5,.85);
+  addReadable('guestList', signBoard(['GUEST LIST','Tonight · 9 o’clock','Masks welcome']), -16.9,1.75,-1.8,.7);
+  const capServant=makePerson({top:0x8c1d2f,hose:0x5a4232,label:'Capulet servant'});
+  capServant.position.set(-17.6,0,.2); capServant.rotation.y=-.7; scene.add(capServant); idlePerson(capServant,2,1.1);
+  const romeoGuest=makePerson({top:0x1f4d4a,hose:0x2e3a4a,hair:0x2b1a10,hat:'cap',label:'Romeo'});
+  romeoGuest.position.set(-18.6,0,-2.4); romeoGuest.rotation.y=.8; scene.add(romeoGuest); idlePerson(romeoGuest,5,.7);
+
+  /* Room 8: Juliet's room (interior pavilion, centre-east) */
+  const room=new THREE.Group();
+  const rug=cyl(4.4,4.4,.1,mat({map:TEX.fabric('#7a2436'),roughness:.95}),0,.05,0,30); room.add(rug);
+  room.add(box(9.5,6.2,.5,mat({map:TEX.plaster('#e9d3ae'),roughness:.92}),0,3.1,-3.4)); // north wall
+  room.add(box(.5,6.2,7.2,mat({map:TEX.plaster('#dfc9a4'),roughness:.92}),-4.7,3.1,0)); // west wall
+  room.add(box(9.9,.45,7.6,stoneM2,0,6.35,-.2));
+  const jWin2=archedWindow(1.5,2.7,true); jWin2.position.set(-1.8,3.7,-3.12); room.add(jWin2);
+  const jWin3=archedWindow(1,1.8,true); jWin3.position.set(2.4,3.7,-3.12); room.add(jWin3);
+  // tapestry
+  const tapTex=canvasTex(256,320,(x,w,h)=>{
+    x.fillStyle='#6e1423'; x.fillRect(0,0,w,h);
+    x.strokeStyle='#c9973f'; x.lineWidth=10; x.strokeRect(14,14,w-28,h-28);
+    x.fillStyle='#c9973f'; x.beginPath(); x.arc(w/2,h/2-30,52,0,7); x.fill();
+    x.fillStyle='#6e1423'; x.beginPath(); x.arc(w/2,h/2-30,38,0,7); x.fill();
+    x.fillStyle='#f6ead2'; x.font='bold 34px Georgia'; x.textAlign='center'; x.fillText('CAPULET',w/2,h-58);
+  });
+  const tapestry=new THREE.Mesh(new THREE.PlaneGeometry(2,2.6),mat({map:tapTex,roughness:.95,side:THREE.DoubleSide}));
+  tapestry.position.set(.4,3.6,-3.12); room.add(tapestry);
+  // bed with canopy
+  const bed=new THREE.Group();
+  bed.add(box(2.2,.55,3.6,mat({map:TEX.wood,roughness:.88}),0,.45,0));
+  bed.add(box(2.05,.32,3.4,mat({color:0xf6ead2,roughness:.92}),0,.88,0));
+  bed.add(box(2.05,.16,2.1,mat({map:TEX.fabric('#8c1d2f'),roughness:.92}),0,1.02,.55));
+  bed.add(box(1.25,.28,.75,mat({color:0xfff8ec,roughness:.92}),0,1.08,-1.25));
+  for (const [px,pz] of [[-1,-1.7],[1,-1.7],[-1,1.7],[1,1.7]]){
+    bed.add(cyl(.07,.07,3,mat({map:TEX.wood,roughness:.88}),px,1.5,pz,10));
+    bed.add(sph(.11,mat({color:0xc9973f,metalness:.7,roughness:.35}),px,3.05,pz));
+  }
+  bed.add(box(2.25,.14,3.65,mat({map:TEX.fabric('#6e1423'),roughness:.95}),0,3.02,0));
+  bed.position.set(-2.7,0,-.6); room.add(bed);
+  // dressing table + jewellery box + mirror
+  const dTable=new THREE.Group();
+  dTable.add(box(2.2,.13,1.05,mat({map:TEX.wood,roughness:.88}),0,.92,0));
+  for (const [px,pz] of [[-1,-.42],[1,-.42],[-1,.42],[1,.42]])
+    dTable.add(box(.11,.92,.11,mat({map:TEX.wood,roughness:.88}),px,.46,pz));
+  dTable.add(box(.72,.3,.5,mat({color:0x6e1423,roughness:.75}),-.55,1.14,0)); // jewellery box
+  dTable.add(box(.76,.08,.54,mat({color:0xc9973f,metalness:.6,roughness:.4}),-.55,1.32,0));
+  const mirror=cyl(.42,.42,.06,mat({color:0xd9e6ee,roughness:.08,metalness:.65}),.62,1.55,-.18,24);
+  mirror.rotation.x=Math.PI/2; dTable.add(mirror);
+  candle(.95,.99,.3,dTable,true);
+  dTable.position.set(2.5,0,-2.2); room.add(dTable);
+  // dress stand
+  const dressStand=makePerson({dress:true,top:0xd9c9e8,skirt:0xb9a3d9,hair:0xd9c9e8,label:null});
+  dressStand.position.set(3.6,0,.8); dressStand.rotation.y=-.5; room.add(dressStand);
+  room.position.set(7,0,3); scene.add(room);
+  addCollider(7,-.4,4.9,.55); addCollider(2.3,3,.55,3.8);
+  addCollider(4.3,2.4,1.3,2); addCollider(9.5,.8,1.25,.75);
+  torch(3.2,7.2,2.4,true);
+  addReadable('julietLetter', signBoard(['JULIET’S DIARY','“I am Romeo’s wife”','Paris? No!']), 10.6,1.75,5.4,-.6);
+  const julietRoom=makePerson({dress:true,top:0x8c1d2f,skirt:0x6e1423,hair:0x4a2a16,label:'Juliet'});
+  julietRoom.position.set(6.2,0,3.6); julietRoom.rotation.y=.5; scene.add(julietRoom); idlePerson(julietRoom,1,.65);
+  const nurseRoom=makePerson({dress:true,top:0x7a4a5e,skirt:0x5e3a4a,hair:0x5a4a3a,hat:'veil',label:'Nurse'});
+  nurseRoom.position.set(8.8,0,4.6); nurseRoom.rotation.y=-.8; scene.add(nurseRoom); idlePerson(nurseRoom,3,.8);
+  const paris=makePerson({top:0x704214,hose:0x3d3554,hair:0x241612,hat:'cap',label:'Paris'});
+  paris.position.set(10.4,0,1.4); paris.rotation.y=-1.1; scene.add(paris); idlePerson(paris,4,.6);
+
+  /* Room 9: Friar's plan — herb garden table */
+  const plan=new THREE.Group();
+  const planFloor=cyl(4.6,4.6,.12,mat({color:0x46663c,roughness:1}),0,.06,0,30); plan.add(planFloor);
+  for (let i=0;i<10;i++){
+    const a=i/10*Math.PI*2, x=Math.cos(a)*4.15, z=Math.sin(a)*4.15;
+    if (z>3.2 && Math.abs(x)<1.8) continue;
+    const bush=sph(.58,ivyM2b,x,.5,z); bush.scale.y=.78; plan.add(bush);
+    plan.add(cyl(.3,.23,.45,mat({color:0xa85a38,roughness:.9}),x,.22,z,12));
+  }
+  const pTable=new THREE.Group();
+  pTable.add(box(3.2,.14,1.4,mat({map:TEX.wood,roughness:.9}),0,.95,0));
+  for (const [px,pz] of [[-1.45,-.55],[1.45,-.55],[-1.45,.55],[1.45,.55]])
+    pTable.add(box(.13,.95,.13,mat({map:TEX.wood,roughness:.9}),px,.48,pz));
+  for (let i=0;i<5;i++){
+    pTable.add(cyl(.09,.12,.36,mat({color:[0x3f6e4a,0x7a4a8c,0xb5533c,0x2e5e8c,0xc9973f][i],
+      roughness:.15,transparent:true,opacity:.9}),-1.2+i*.42,1.2,-.3,12));
+  }
+  pTable.add(box(1.05,.05,.75,mat({color:0xf6ead2,roughness:.9}),.85,1.05,.25)); // plan paper
+  candle(-.1,1.02,.38,pTable,true);
+  pTable.position.set(0,0,-1.4); plan.add(pTable);
+  // arch with cross
+  plan.add(box(.45,4.4,.45,stoneM2,-2.2,2.2,-3.2)); plan.add(box(.45,4.4,.45,stoneM2,2.2,2.2,-3.2));
+  plan.add(box(5,.55,.55,stoneM2,0,4.55,-3.2));
+  const cross2=new THREE.Group();
+  cross2.add(box(.13,1.05,.13,mat({map:TEX.wood,roughness:.85}),0,0,0));
+  cross2.add(box(.66,.13,.13,mat({map:TEX.wood,roughness:.85}),0,.2,0));
+  cross2.position.set(0,5.45,-3.2); plan.add(cross2);
+  plan.position.set(18,0,-4); scene.add(plan);
+  addCollider(18,-5.4,1.75,.85);
+  torch(14.6,-1.2,2.5,true); torch(21.4,-1.2,2.5,false);
+  addReadable('potionNote', signBoard(['THE PLAN','Potion + letter','Perfect timing!']), 14.9,1.75,-6.4,.6);
+  const friarPlan=makePerson({top:0x6b5636,hose:0x5a4630,hair:0x8a8078,beard:true,hat:'hood',label:'Friar Laurence'});
+  friarPlan.position.set(16.6,0,-3.2); friarPlan.rotation.y=.45; scene.add(friarPlan); idlePerson(friarPlan,2,.65);
+  const julietPlan=makePerson({dress:true,top:0x8c1d2f,skirt:0x6e1423,hair:0x4a2a16,label:'Juliet'});
+  julietPlan.position.set(19.6,0,-2.6); julietPlan.rotation.y=-.6; scene.add(julietPlan); idlePerson(julietPlan,5,.6);
+
+  /* Room 11: Epilogue peace garden with statues */
+  const peace=new THREE.Group();
+  const lawn=cyl(5.2,5.2,.12,mat({color:0x4c7042,roughness:1}),0,.06,0,32); peace.add(lawn);
+  for (const [x,dress] of [[-1.7,true],[1.7,false]]){
+    const statue=makePerson({dress,top:0xd9d2c2,skirt:0xd9d2c2,hose:0xd9d2c2,skin:0xe4ddcc,hair:0xcfc6b2,label:dress?'Juliet':'Romeo'});
+    statue.traverse(o=>{ if(o.isMesh) o.material=mat({map:TEX.marble,roughness:.38}); });
+    statue.position.set(x,.62,-1.6); peace.add(statue);
+    peace.add(box(1.25,.62,1.25,stoneM2,x,.31,-1.6));
+  }
+  banner(-3.4,16.8,'#8c1d2f',.5); banner(7.4,16.8,'#1f4d4a',-.5);
+  for (const [x,z] of [[-3.8,-.5],[3.8,-.5],[-3.2,2.6],[3.2,2.6]]){
+    peace.add(cyl(.12,.16,1.15,mat({map:TEX.wood,roughness:.95}),x,.58,z,10));
+    const crown=sph(1.05,ivyM2b,x,1.85,z); crown.scale.y=.82; peace.add(crown);
+    for (let i=0;i<7;i++) peace.add(sph(.09,mat({color:0x7a9a3f,roughness:.7}),
+      x+(Math.random()-.5)*1.5,1.55+Math.random()*.7,z+(Math.random()-.5)*1.5));
+  }
+  for (const x of [-2.4,2.4]){
+    const bench2=new THREE.Group();
+    bench2.add(box(2,.12,.58,marbleM2,0,.55,0));
+    bench2.add(box(.3,.55,.52,stoneM2,-.8,.28,0)); bench2.add(box(.3,.55,.52,stoneM2,.8,.28,0));
+    bench2.position.set(x,0,3.1); peace.add(bench2);
+  }
+  peace.position.set(2,0,13); scene.add(peace);
+  addCollider(.3,11.4,.85,.85); addCollider(3.7,11.4,.85,.85);
+  torch(-2.2,10.2,2.5,true); torch(6.2,10.2,2.5,false);
+  addReadable('peaceProclamation', signBoard(['PEACE IN VERONA','Romeo & Juliet','Remember them']), 6.4,1.75,14.6,-.55);
+  const prince=makePerson({top:0x3d3554,hose:0x2b2b3d,hair:0x241612,hat:'cap',label:'Prince'});
+  prince.position.set(2,0,15.6); prince.rotation.y=Math.PI; scene.add(prince); idlePerson(prince,1,.55);
+  const lordC=makePerson({top:0x8c1d2f,hose:0x3d2b2b,hair:0x5a4a3a,label:'Lord Capulet'});
+  lordC.position.set(.4,0,14.8); lordC.rotation.y=2.6; scene.add(lordC); idlePerson(lordC,3,.5);
+  const lordM=makePerson({top:0x1f4d4a,hose:0x2e3a4a,hair:0x5a4a3a,label:'Lord Montague'});
+  lordM.position.set(3.6,0,14.8); lordM.rotation.y=-2.6; scene.add(lordM); idlePerson(lordM,4,.5);
+}
+
+/* ---------- escape-room doors between chronological rooms ---------- */
+const roomDoors = [];
+function buildDoors(){
+  const frameM = mat({map:TEX.stone,roughness:.9});
+  SCENES.forEach((sc,i)=>{
+    if (!sc.door || i+1>=SCENES.length) return;
+    const [x,z]=sc.door;
+    const g=new THREE.Group();
+    g.add(box(.42,3.7,.42,frameM,-1.05,1.85,0));
+    g.add(box(.42,3.7,.42,frameM, 1.05,1.85,0));
+    g.add(box(2.7,.55,.5,frameM,0,3.95,0));
+    const arch=new THREE.Mesh(new THREE.TorusGeometry(1.05,.17,10,22,Math.PI),frameM);
+    arch.position.y=3.15; g.add(arch);
+    const doorM=mat({map:TEX.wood,roughness:.88});
+    const left=new THREE.Group(), right=new THREE.Group();
+    left.add(box(.95,3.05,.13,doorM,.48,1.53,0));
+    right.add(box(.95,3.05,.13,doorM,-.48,1.53,0));
+    left.position.set(-.96,0,0); right.position.set(.96,0,0);
+    g.add(left,right);
+    const knobM=mat({color:0xc9973f,metalness:.8,roughness:.3});
+    const k1=sph(.085,knobM,-.16,1.5,.14), k2=sph(.085,knobM,.16,1.5,.14); g.add(k1,k2);
+    const open = isUnlocked(i+1);
+    const lamp=sph(.17,mat({color:open?0x7dd87d:0xd94f4f,emissive:open?0x2e8c2e:0x8c1d1d,emissiveIntensity:1.8,roughness:.35}),0,4.55,.1);
+    g.add(lamp);
+    const glow=new THREE.PointLight(open?0x7dd87d:0xff7a5c,open?9:5,8,1.8);
+    glow.position.set(0,3.4,.8); g.add(glow);
+    const sign=textSprite(`${open?'🚪':'🔒'} Room ${i+2}: ${SCENES[i+1].title}`,{scale:1.02,size:36});
+    sign.position.set(0,5.25,0); g.add(sign);
+    const hit=box(2.5,4.3,.9,new THREE.MeshBasicMaterial({visible:false}),0,2.1,0);
+    hit.castShadow=false; hit.receiveShadow=false;
+    hit.userData.action={type:'door',index:i};
+    g.add(hit); clickables.push(hit);
+    g.position.set(x,0,z);
+    g.rotation.y = Math.atan2(sc.view[0]-x, sc.view[1]-z);
+    scene.add(g);
+    const door={group:g,left,right,lamp,glow,sign,open};
+    if (open){ left.rotation.y=-1.9; right.rotation.y=1.9; }
+    roomDoors[i]=door;
+  });
+}
+function openDoor(i){
+  const d=roomDoors[i]; if(!d || d.open) return;
+  d.open=true;
+  d.lamp.material.color.set(0x7dd87d); d.lamp.material.emissive.set(0x2e8c2e);
+  d.glow.color.set(0x7dd87d); d.glow.intensity=10;
+  const sign=textSprite(`🚪 Room ${i+2}: ${SCENES[i+1].title}`,{scale:1.02,size:36});
+  sign.position.copy(d.sign.position); d.group.remove(d.sign); d.group.add(sign); d.sign=sign;
+  animateValue(0,1,1500,v=>{ d.left.rotation.y=-v*1.9; d.right.rotation.y=v*1.9; });
+}
+
 function addReadable(key, board, x,y,z,ry){
   board.position.set(x,y,z); board.rotation.y = ry;
   board.traverse(o=>{ if (o.isMesh){ o.userData.action={type:'read',key}; clickables.push(o); }});
@@ -1263,7 +1718,7 @@ function buildObjects(){
   }
   for (let i=0;i<5;i++) mask.add(sph(.035,mat({color:0xc23b4a,roughness:.3,metalness:.3}),-.28+i*.14,.34,.09));
   mask.position.set(-23.6,1.15,-8.2); mask.rotation.y=.5;
-  registerDraggable('mask',mask,new THREE.Vector3(-16.4,0,-8.6),1,1.15);
+  registerDraggable('mask',mask,new THREE.Vector3(-16.4,0,-8.6),2,1.15);
   // Romeo stand at ball target (silhouette figure waiting for mask)
   const romeoBall = makePerson({top:0x1f4d4a,hose:0x2e3a4a,hair:0x2b1a10,label:'Romeo'});
   romeoBall.position.set(-16.4,0,-9.6); romeoBall.rotation.y=.3; scene.add(romeoBall); idlePerson(romeoBall,1,.7);
@@ -1278,15 +1733,14 @@ function buildObjects(){
   }
   const leaf = sph(.13,mat({color:0x47703c,roughness:.9}),.14,.45,0); leaf.scale.set(1.4,.35,.7); rose.add(leaf);
   rose.position.set(-4.4,0,-8.4); rose.rotation.z=.25;
-  registerDraggable('rose',rose,new THREE.Vector3(0,0,-12.2),2,0);
-  // 4 letter -> messenger post
-  const letter = new THREE.Group();
-  letter.add(box(.78,.05,.55,mat({color:0xf6ead2,roughness:.85}),0,.05,0));
-  const flap = box(.78,.03,.3,mat({color:0xead9b8,roughness:.85}),0,.09,-.12);
-  flap.rotation.x=.25; letter.add(flap);
-  letter.add(cyl(.11,.11,.035,mat({color:0x8c1d2f,roughness:.45}),0,.11,0,16));
-  letter.position.set(19.6,1.05,-11.9); letter.rotation.y=.4;
-  registerDraggable('letter',letter,new THREE.Vector3(23.2,0,-8.6),3,1.05);
+  registerDraggable('rose',rose,new THREE.Vector3(0,0,-12.2),3,0);
+  // 5 wedding ring -> Friar
+  const ringObj = new THREE.Group();
+  const ringMesh=new THREE.Mesh(new THREE.TorusGeometry(.34,.075,12,30),goldM);
+  ringMesh.position.y=.55; ringObj.add(ringMesh);
+  ringObj.add(sph(.13,mat({color:0xd94f63,roughness:.25,metalness:.25}),0,.95,0));
+  ringObj.position.set(19.6,1.05,-11.9);
+  registerDraggable('ring',ringObj,new THREE.Vector3(16.7,0,-10.7),4,1.05);
   // 5 key -> exile gate
   const key = new THREE.Group();
   const bow = new THREE.Mesh(new THREE.TorusGeometry(.24,.055,10,24),goldM);
@@ -1295,13 +1749,56 @@ function buildObjects(){
   key.add(box(.3,.09,.07,goldM,.16,-.08,0));
   key.add(box(.22,.09,.07,goldM,.12,-.28,0));
   key.position.set(17.4,.55,6.8); key.rotation.z=.2;
-  registerDraggable('key',key,new THREE.Vector3(27.2,0,3),4,.55);
+  registerDraggable('key',key,new THREE.Vector3(27.2,0,3),6,.55);
   // 6 candle -> tomb door
   const candleObj = new THREE.Group();
   candleObj.add(cyl(.3,.36,.09,goldM,0,.05,0,16));
   candle(0,.09,0,candleObj,true);
   candleObj.position.set(14.8,0,12.2);
-  registerDraggable('candle',candleObj,new THREE.Vector3(19,0,13.4),5,0);
+  registerDraggable('candle',candleObj,new THREE.Vector3(19,0,13.4),9,0);
+
+  // 2 invitation card -> Capulet door
+  const invCard=new THREE.Group();
+  invCard.add(box(.85,.05,.6,mat({color:0xf6ead2,roughness:.85}),0,.06,0));
+  invCard.add(box(.7,.02,.08,mat({color:0x8c1d2f,roughness:.8}),0,.1,-.14));
+  invCard.add(box(.7,.02,.08,mat({color:0xc9973f,roughness:.8}),0,.1,.05));
+  invCard.add(cyl(.1,.1,.035,mat({color:0x8c1d2f,roughness:.45}),0,.11,.2,16));
+  invCard.position.set(-18.4,1.08,1.4); invCard.rotation.y=.3;
+  registerDraggable('invitationCard',invCard,new THREE.Vector3(-20.6,0,0),1,1.08);
+  // 6 fallen sword -> peace ring
+  const swordObj=new THREE.Group();
+  swordObj.add(box(.055,1.25,.055,mat({color:0xd9dee6,roughness:.2,metalness:.9}),0,.72,0));
+  swordObj.add(box(.38,.06,.09,goldM,0,.12,0));
+  swordObj.add(cyl(.04,.04,.3,mat({color:0x4a2c18,roughness:.8}),0,-.05,0,8));
+  swordObj.position.set(20.1,.35,1.1); swordObj.rotation.z=.5;
+  registerDraggable('sword',swordObj,new THREE.Vector3(17.9,0,5.3),5,.35);
+  // 8 Paris ring -> jewellery box
+  const parisRing=new THREE.Group();
+  const prMesh=new THREE.Mesh(new THREE.TorusGeometry(.3,.07,12,28),goldM);
+  prMesh.position.y=.5; parisRing.add(prMesh);
+  parisRing.add(sph(.12,mat({color:0x2e5e8c,roughness:.25,metalness:.25}),0,.86,0));
+  parisRing.position.set(10.1,1.02,.6);
+  registerDraggable('parisRing',parisRing,new THREE.Vector3(8.95,0,.8),7,1.02);
+  // 9 Friar letter -> messenger post
+  const letter=new THREE.Group();
+  letter.add(box(.78,.05,.55,mat({color:0xf6ead2,roughness:.85}),0,.05,0));
+  const flap=box(.78,.03,.3,mat({color:0xead9b8,roughness:.85}),0,.09,-.12);
+  flap.rotation.x=.25; letter.add(flap);
+  letter.add(cyl(.11,.11,.035,mat({color:0x8c1d2f,roughness:.45}),0,.11,0,16));
+  letter.position.set(18.7,1.05,-5.1); letter.rotation.y=.4;
+  registerDraggable('letter',letter,new THREE.Vector3(23.2,0,-8.6),8,1.05);
+  // 11 olive branch -> between statues
+  const olive=new THREE.Group();
+  const stem=cyl(.035,.045,1.15,mat({color:0x5a4630,roughness:.9}),0,.55,0,8);
+  stem.rotation.z=.35; olive.add(stem);
+  for (let i=0;i<9;i++){
+    const leaf=sph(.16,mat({color:i%2?0x6f9a63:0x87b878,roughness:.85}),
+      (i%2?.28:-.05),.35+i*.11,(i%3-1)*.14);
+    leaf.scale.set(1.5,.42,.65); leaf.rotation.z=i%2?-.6:.7; olive.add(leaf);
+  }
+  for (let i=0;i<4;i++) olive.add(sph(.075,mat({color:0x4c7042,roughness:.6}),.12,.55+i*.2,.12));
+  olive.position.set(-1.2,0,10.6);
+  registerDraggable('olive',olive,new THREE.Vector3(2,0,12.2),10,0);
 }
 function markObjectDone(id, from2d=false){
   const d = draggables[id]; if (!d || d.done) return;
@@ -1414,7 +1911,9 @@ function updatePlayer(dt,t){
   const prompt = $('#prompt');
   if (nearestScene>=0 && state.mode!=='start'){
     prompt.style.display='block';
-    prompt.textContent = `Press E or tap the sign: ${nearestScene+1}. ${SCENES[nearestScene].title}`;
+    prompt.textContent = isUnlocked(nearestScene)
+      ? `Press E or tap the sign: Room ${nearestScene+1} of ${SCENES.length} — ${SCENES[nearestScene].title}`
+      : `🔒 Room ${nearestScene+1} is locked — finish Room ${nearestScene} first`;
   } else prompt.style.display='none';
 }
 function applyCamera(dt){
@@ -1513,7 +2012,8 @@ function bindControls(){
     const hit = pick(e);
     if (hit && hit.object.userData.dragId){
       const d = draggables[hit.object.userData.dragId];
-      if (d && !d.done){
+      if (d && !isUnlocked(d.sceneIndex)){ toast(lockedMessage(d.sceneIndex)); }
+      else if (d && !d.done){
         dragObj = d;
         toast(`Drag the ${SCENES[d.sceneIndex].object.name} to the glowing ring.`);
       }
@@ -1564,6 +2064,10 @@ function bindControls(){
         const a=hit.object.userData.action;
         if (a.type==='scene') openScene(a.index);
         if (a.type==='read') openReader(a.key);
+        if (a.type==='door'){
+          if (isUnlocked(a.index+1)) goToRoom(a.index+1);
+          else toast(lockedMessage(a.index+1));
+        }
       }
     }
   }
@@ -1606,7 +2110,7 @@ function init3D(){
   initPromise = (async()=>{
     makeTextures();
     renderer = new THREE.WebGLRenderer({antialias:true});
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));
     renderer.setSize(innerWidth,innerHeight);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1628,6 +2132,7 @@ function init3D(){
     window.__rj3d = {
       state, player, draggables, SCENES, joystick,
       walkToScene(i){
+        if (!isUnlocked(i)){ toast(lockedMessage(i)); return; }
         const s=SCENES[i];
         if (reducedMotion){
           player.pos.set(s.view[0],0,s.view[1]); collide(player.pos);
@@ -1638,7 +2143,14 @@ function init3D(){
       },
       setGuidedPaused(p){ state.guidedPaused=p; },
       cancelWalk(){ player.walkTarget=null; player.walkScene=-1; },
-      markObjectDone,
+      markObjectDone, openDoor, roomDoors,
+      goToRoom(i){
+        const sc=SCENES[i];
+        player.walkTarget=null; player.walkScene=-1;
+        player.pos.set(sc.view[0],0,sc.view[1]); collide(player.pos);
+        camYaw=Math.atan2(player.pos.x-sc.pos[0],player.pos.z-sc.pos[1]); camDist=sc.cam||11; camPitch=.34;
+        applyCamera(0); openScene(i); buildRoomMap();
+      },
       teleport(x,z,yaw){ player.pos.set(x,0,z); if(yaw!==undefined)camYaw=yaw; applyCamera(0); },
       setCamera(yaw,pitch,dist){ if(yaw!==undefined)camYaw=yaw; if(pitch!==undefined)camPitch=pitch; if(dist!==undefined)camDist=dist; applyCamera(0); },
       projectObject(id){
@@ -1668,15 +2180,15 @@ function init3D(){
 }
 let pendingScene = -1;
 
-/* deep links: ?mode=guided | ?mode=2d | ?mode=free&scene=2 (scene is 1-based) */
+/* deep links: ?mode=guided | ?mode=2d | ?mode=free&room=3 (room/scene is 1-based, unlocks up to it for teachers) */
 (function deepLink(){
   const q = new URLSearchParams(location.search);
   const mode = q.get('mode');
   if (mode==='2d'){ show2D(); return; }
   if (mode==='guided'){ enter3D('guided'); guidedGo(0); return; }
   if (mode==='free'){
-    const s = parseInt(q.get('scene')||'0',10);
-    if (s>=1 && s<=6) pendingScene = s-1;
+    const s = parseInt(q.get('room')||q.get('scene')||'0',10);
+    if (s>=1 && s<=SCENES.length){ pendingScene = s-1; state.unlocked=Math.max(state.unlocked,s); }
     enter3D('free');
   }
 })();
